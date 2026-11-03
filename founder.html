@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julian Yaw Ofori-Sey · Production · Talent · Founder</title>
+<meta name="description" content="Julian Yaw Ofori-Sey · Assistant Director, location and production office across film, TV and music video. Represented model and performer. Founder of The Creative Suppliers Ltd.">
+<style>
+:root{
+  --paper:#d2d2ce;--ink:#171918;--muted:#555852;--line:#b0b1aa;--red:#d8351f;--dark:#1d201e;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #777;outline-offset:6px}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:15px;top:-80px;z-index:10;background:#fff;padding:15px}.skip:focus{top:15px}
+.arr{width:11px;height:11px;flex-shrink:0}
+.eyebrow{font:10px/1.6 monospace;letter-spacing:.13em;text-transform:uppercase}
+.shp{position:absolute;pointer-events:none}
+
+/* ── NAV ── */
+nav{padding:20px 4vw;display:flex;align-items:center;justify-content:space-between;gap:25px;border-bottom:1px solid var(--line);position:relative;z-index:5;background:var(--paper)}
+.brand{display:flex;align-items:center;gap:12px;font-size:12px;line-height:1.15;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.brand img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1)}
+.navlinks{display:flex;gap:24px;font-size:12px}
+.pill{border:1px solid var(--ink);border-radius:0;padding:13px 22px;display:inline-flex;gap:12px;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.08em;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.pill:hover .arr{transform:translate(1px,-1px)}
+
+/* ── HERO · Rodchenko composition ── */
+.hero{position:relative;padding:70px 4vw 90px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(48px,10.5vw,168px);font-weight:900;letter-spacing:-.045em;line-height:.84;text-transform:uppercase;margin:0 0 40px;position:relative;z-index:2}
+.hero h1 .l2{display:block;padding-left:11vw}
+.hero h1 .dot{display:inline-block;width:.14em;height:.14em;background:var(--red);vertical-align:baseline;margin-left:.04em}
+.hero-sub{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;position:relative;z-index:2}
+.hero-sub p{font-size:clamp(16px,2vw,24px);line-height:1.45;max-width:520px;margin:0}
+.side-label{position:absolute;right:1.2vw;top:120px;transform:rotate(90deg);transform-origin:right top;font:10px monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);z-index:2}
+.hsq1{top:24px;right:22vw;width:92px;height:92px;color:var(--ink);z-index:1}
+.hsq2{top:130px;right:12vw;width:54px;height:54px;color:var(--red);z-index:1}
+.hcir{top:60px;right:4vw;width:120px;height:120px;color:var(--red);opacity:.92;z-index:1}
+.hbar{bottom:8px;left:-4vw;width:60vw;height:26px;color:var(--ink);transform:rotate(-6deg);z-index:1}
+
+/* ── BOOKING ── */
+.book{padding:80px 4vw;position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.book-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-bottom:44px}
+.book h2{font-size:clamp(38px,6.5vw,96px);letter-spacing:-.05em;font-weight:900;text-transform:uppercase;line-height:.9;margin:18px 0 0}
+.book h2 em{font-family:Georgia,serif;font-style:italic;font-weight:400;text-transform:none}
+.bcir{top:40px;right:5vw;width:150px;height:150px;color:var(--red);opacity:.9}
+.bbar{top:120px;right:16vw;width:220px;height:18px;color:var(--ink);transform:rotate(-18deg)}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink);position:relative;z-index:2;background:var(--paper)}
+.book-card{padding:24px 22px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:230px;border-right:1px solid var(--ink);transition:background .15s,color .15s;position:relative}
+.book-card:last-child{border-right:0}
+.book-card:hover{background:var(--red);color:var(--paper)}
+.book-num{font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.book-card h3{font-size:17px;letter-spacing:-.01em;margin:0;line-height:1.3;font-weight:700;text-transform:uppercase}
+.book-card p{font-size:12px;line-height:1.6;opacity:.7;margin:10px 0 0}
+.book-go{display:inline-flex;gap:8px;align-items:center;font:10px monospace;letter-spacing:.16em;text-transform:uppercase}
+.book-card:hover .arr{transform:translate(1px,-1px)}
+.book-note{font:10px monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:20px}
+
+/* ── ENTRIES · Freunde von Freunden scale ── */
+.entries{padding:90px 0 30px}
+.sec-head{padding:0 4vw 60px;display:flex;align-items:end;justify-content:space-between;gap:30px}
+.sec-head h2{font-size:clamp(38px,6.5vw,96px);letter-spacing:-.05em;font-weight:900;text-transform:uppercase;line-height:.9;margin:18px 0 0}
+.sec-head h2 em{font-family:Georgia,serif;font-style:italic;font-weight:400;text-transform:none}
+.entry{position:relative;margin:0 0 14vh}
+.entry-media{height:82vh;min-height:420px;overflow:hidden;position:relative;background:#181b1a}
+.entry-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.entry:hover .entry-media img{transform:scale(1.035)}
+.entry-media iframe{position:absolute;top:50%;left:50%;width:177.78vh;min-width:100%;height:100%;min-height:56.25vw;transform:translate(-50%,-50%);border:0;pointer-events:auto}
+.ph{position:absolute;inset:0}
+.grain{position:absolute;inset:0;opacity:.14;background-image:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+.entry-card{position:absolute;bottom:-46px;left:4vw;background:var(--paper);padding:32px 36px 30px;max-width:560px;z-index:3;border-top:8px solid var(--ink)}
+.entry:nth-of-type(even) .entry-card{left:auto;right:4vw}
+.entry-card .entry-num{position:absolute;top:-52px;right:18px;font-size:88px;font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--red);z-index:3}
+.entry-card h3{font-size:clamp(28px,3.6vw,54px);letter-spacing:-.05em;line-height:.98;font-weight:900;text-transform:uppercase;margin:14px 0 14px}
+.entry-card h3 em{font-family:Georgia,serif;font-style:italic;font-weight:400;text-transform:none}
+.entry-card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0;max-width:440px}
+.entry-role{font:10px monospace;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:13px;margin-top:22px}
+.card-tag{position:absolute;top:-8px;left:-26px;width:60px;height:60px;color:var(--red)}
+
+/* ── CREDITS · constructivist table ── */
+.credits{padding:100px 4vw;border-top:1px solid var(--ink);position:relative;overflow:hidden}
+.credits h2{font-size:clamp(38px,6.5vw,96px);letter-spacing:-.05em;font-weight:900;text-transform:uppercase;line-height:.9;margin:18px 0 46px}
+.credits h2 em{font-family:Georgia,serif;font-style:italic;font-weight:400;text-transform:none}
+.csq{top:60px;right:8vw;width:70px;height:70px;color:var(--ink)}
+.ccr{top:150px;right:15vw;width:44px;height:44px;color:var(--red)}
+.cbar{top:90px;right:22vw;width:200px;height:16px;color:var(--ink);transform:rotate(-14deg)}
+.credit-cols{display:grid;grid-template-columns:1fr 1fr;gap:60px;position:relative;z-index:2}
+.credit-group{margin-bottom:36px}
+.credit-group h4{display:flex;align-items:center;gap:12px;font:11px monospace;letter-spacing:.2em;text-transform:uppercase;margin:0 0 6px}
+.credit-group h4::before{content:'';width:12px;height:12px;background:var(--red)}
+.credit-group ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.credit-group li{font-size:13px;line-height:1.5;padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.credit-group li span{color:var(--muted);font-size:11px;text-align:right;white-space:nowrap}
+
+/* ── CONTACT ── */
+.contact{padding:90px 4vw;background:var(--dark);color:var(--paper);position:relative;overflow:hidden}
+.contact .eyebrow{color:rgba(210,210,206,.45)}
+.contact h2{font:italic 400 clamp(50px,9vw,140px)/1 Georgia,serif;letter-spacing:-.06em;margin:35px 0 44px;position:relative;z-index:2}
+.contact .pill{border-color:var(--paper);position:relative;z-index:2}
+.contact .pill:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
+.kcir{bottom:-70px;right:6vw;width:230px;height:230px;color:var(--red)}
+.kbar{top:40px;right:24vw;width:280px;height:20px;color:#3a3e39;transform:rotate(-10deg)}
+
+footer{background:var(--dark);color:#b5b8b0;padding:25px 4vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:10px monospace;border-top:1px solid #41443e}
+.foot-col{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.foot-col a:hover{color:var(--paper)}
+
+@media(max-width:900px){.book-grid{grid-template-columns:1fr 1fr}.book-card:nth-child(2){border-right:0}.book-card:nth-child(-n+2){border-bottom:1px solid var(--ink)}}
+@media(max-width:700px){
+  .navlinks{gap:14px}.navlinks a:nth-child(2){display:none}
+  .brand{font-size:9px}.brand img{width:34px;height:34px}
+  .hero{padding:46px 5vw 64px}.hero h1{font-size:15.5vw}.hero h1 .l2{padding-left:5vw}
+  .side-label,.hsq1,.hbar,.bcir,.bbar{display:none}
+  .book{padding:56px 5vw}.book-grid{grid-template-columns:1fr}.book-card{border-right:0;border-bottom:1px solid var(--ink)}.book-card:last-child{border-bottom:0}
+  .entries{padding:60px 0 20px}.sec-head{padding:0 5vw 40px}
+  .entry{margin-bottom:9vh}.entry-media{height:52vh;min-height:300px}
+  .entry-card{position:relative;bottom:auto;left:5vw!important;right:5vw!important;margin-top:-40px;max-width:none;padding:24px}
+  .entry-card .entry-num{top:-44px;font-size:64px}
+  .card-tag{display:none}
+  .credit-cols{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.entry-media img{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ur" viewBox="0 0 12 12"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 h5.5 V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 12 12"><path d="M6 10 V2.5 M2.8 5.4 L6 2.2 l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sh-square" viewBox="0 0 100 100"><rect width="100" height="100" fill="currentColor"/></symbol>
+  <symbol id="sh-circle" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="currentColor"/></symbol>
+  <symbol id="sh-bar" viewBox="0 0 200 40"><rect x="-30" y="12" width="260" height="16" fill="currentColor" transform="rotate(-18 100 20)"/></symbol>
+  <symbol id="sh-quarter" viewBox="0 0 100 100"><path d="M0 0h100A100 100 0 0 1 0 100z" fill="currentColor"/></symbol>
+</svg>
+
+<nav aria-label="Main navigation">
+  <a class="brand" href="index.html"><img src="data:image/jpeg;base64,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" alt="Creative Suppliers CS logo"><span>The Creative<br>Suppliers Ltd</span></a>
+  <div class="navlinks">
+    <a href="#work">Work</a>
+    <a href="#credits">Credits</a>
+    <a href="#book">Book <svg class="arr" aria-hidden="true"><use href="#i-ur"/></svg></a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="shp hsq1" aria-hidden="true"><use href="#sh-square"/></svg>
+    <svg class="shp hsq2" aria-hidden="true"><use href="#sh-square"/></svg>
+    <svg class="shp hcir" aria-hidden="true"><use href="#sh-circle"/></svg>
+    <svg class="shp hbar" aria-hidden="true"><use href="#sh-bar"/></svg>
+    <span class="side-label">Production · Talent · Founder</span>
+    <div class="eyebrow" style="position:relative;z-index:2">Julian Yaw Ofori-Sey · Est. London</div>
+    <h1>Julian Yaw<span class="l2">Ofori-Sey<span class="dot"></span></span></h1>
+    <div class="hero-sub">
+      <p>Assistant Director, location and production office across film, TV and music video. Represented model and performer. Founder of The Creative Suppliers Ltd.</p>
+      <a class="pill" href="#book">Book Julian <svg class="arr" aria-hidden="true"><use href="#i-ur"/></svg></a>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="book" id="book">
+    <svg class="shp bcir" aria-hidden="true"><use href="#sh-circle"/></svg>
+    <svg class="shp bbar" aria-hidden="true"><use href="#sh-bar"/></svg>
+    <div class="book-head">
+      <div>
+        <div class="eyebrow">Work together</div>
+        <h2>Four ways<br><em>to book.</em></h2>
+      </div>
+    </div>
+    <div class="book-grid">
+      <a class="book-card" href="mailto:accounts@creativesuppliers.co?subject=Production%20booking%20(AD%20%2F%20Location%20%2F%20PA)">
+        <span class="book-num">01</span>
+        <div><h3>Production · AD / Location / PA</h3><p>Assistant Director, location management and production office for film, TV and music video.</p></div>
+        <span class="book-go">Enquire <svg class="arr" aria-hidden="true"><use href="#i-ur"/></svg></span>
+      </a>
+      <a class="book-card" href="mailto:accounts@creativesuppliers.co?subject=Talent%20booking%20(model%20%2F%20performer)">
+        <span class="book-num">02</span>
+        <div><h3>Talent · Model / Performer</h3><p>10+ years in front of camera. Represented work for global brands, runway and editorial.</p></div>
+        <span class="book-go">Enquire <svg class="arr" aria-hidden="true"><use href="#i-ur"/></svg></span>
+      </a>
+      <!-- REPLACE the consultation href with your real cal.com / Calendly link -->
+      <a class="book-card" href="https://cal.com/your-link" target="_blank" rel="noopener">
+        <span class="book-num">03</span>
+        <div><h3>Book a consultation</h3><p>Short 1:1 slots. Creative, production or AV questions, straight answers.</p></div>
+        <span class="book-go">Open calendar <svg class="arr" aria-hidden="true"><use href="#i-ur"/></svg></span>
+      </a>
+      <a class="book-card" href="index.html#contact">
+        <span class="book-num">04</span>
+        <div><h3>The Creative Suppliers</h3><p>Consultancy, procurement, licensing and AV for charities, SMBs and brands.</p></div>
+        <span class="book-go">TCS site <svg class="arr" aria-hidden="true"><use href="#i-ur"/></svg></span>
+      </a>
+    </div>
+    <p class="book-note">Talent gallery and comp cards live on the TCS Platform · ask for the link.</p>
+  </section>
+
+  <!-- ENTRIES -->
+  <section class="entries" id="work">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2>On set,<br><em>on camera.</em></h2>
+      </div>
+      <svg class="shp" style="position:static;width:90px;height:90px;color:var(--red)" aria-hidden="true"><use href="#sh-circle"/></svg>
+    </div>
+
+    <article class="entry">
+      <div class="entry-media">
+        <img src="https://m.media-amazon.com/images/M/MV5BMjEyNzg2NTYtZDlhOS00OWNiLWE4ODktOGEzMzYxMTZlYjUxXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_.jpg" alt="The Unlikely Pilgrimage of Harold Fry, Film4 / BFI" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="entry-card">
+        <svg class="shp card-tag" aria-hidden="true"><use href="#sh-quarter"/></svg>
+        <span class="entry-num">01</span>
+        <span class="eyebrow">TV Drama · Film4 / BFI · 2023</span>
+        <h3>The Unlikely Pilgrimage of <em>Harold Fry.</em></h3>
+        <p>Feature with Jim Broadbent, directed by Hettie Macdonald. Keeping a national-unit production moving across locations, base runner and third assistant director on a film that earned critical acclaim.</p>
+        <div class="entry-role">Base Runner &amp; 3rd AD · Dir. Hettie Macdonald</div>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-media">
+        <iframe src="https://www.youtube.com/embed/gZFmMoeU5m0?rel=0&modestbranding=1" allowfullscreen title="BIA · London ft. J. Cole" loading="lazy"></iframe>
+      </div>
+      <div class="entry-card">
+        <svg class="shp card-tag" aria-hidden="true"><use href="#sh-quarter"/></svg>
+        <span class="entry-num">02</span>
+        <span class="eyebrow">Music Video · 2022</span>
+        <h3>BIA · London <em>ft. J. Cole.</em></h3>
+        <p>A transatlantic production for one of the year's biggest collaborations. Assistant producer across prep and shoot, logistics, movement and the thousand small decisions that make a video land.</p>
+        <div class="entry-role">Assistant Producer · Cr8tive Row / Creativs Label · Dir. Daps</div>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-media">
+        <img src="https://images.squarespace-cdn.com/content/v1/62bb5e6a3cce6f4da53c45cb/1694616548889-5GNMPHFQN8XSV24T3L4G/Outernet+London+Now+Building+interior+LED.jpg" alt="Outernet London, immersive LED interior" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div class="entry-card">
+        <svg class="shp card-tag" aria-hidden="true"><use href="#sh-quarter"/></svg>
+        <span class="entry-num">03</span>
+        <span class="eyebrow">DOOH &amp; Media · London</span>
+        <h3>Outernet <em>London.</em></h3>
+        <p>Inside the Now Building, one of the world's largest immersive LED spaces. Campaign and activation work where creative thinking meets technical possibility, from brief to live screen.</p>
+        <div class="entry-role">Media buying &amp; campaign planning · DOOH / OOH</div>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-media">
+        <div class="ph" style="background:linear-gradient(135deg,#1a0808,#0f0f13)"></div>
+        <div class="grain"></div>
+        <svg class="shp" style="top:12%;left:6%;width:180px;height:180px;color:var(--red)" aria-hidden="true"><use href="#sh-circle"/></svg>
+        <svg class="shp" style="bottom:14%;right:8%;width:110px;height:110px;color:var(--paper)" aria-hidden="true"><use href="#sh-square"/></svg>
+      </div>
+      <div class="entry-card">
+        <svg class="shp card-tag" aria-hidden="true"><use href="#sh-quarter"/></svg>
+        <span class="entry-num">04</span>
+        <span class="eyebrow">Reality TV · CPL Productions · 2024 to 2025</span>
+        <h3>Love Is Blind &amp; <em>90 Day Fiancé.</em></h3>
+        <p>High-pressure reunion and tell-all productions for Netflix and TLC. Runner support on sets where timing, discretion and stamina are the whole job.</p>
+        <div class="entry-role">Runner · CPL Productions · Netflix / TLC</div>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-media">
+        <div class="ph" style="background:linear-gradient(135deg,#181b1a,#3a3f3a)"></div>
+        <div class="grain"></div>
+        <svg class="shp" style="bottom:-40px;left:10%;width:260px;height:260px;color:var(--red);opacity:.9" aria-hidden="true"><use href="#sh-quarter"/></svg>
+      </div>
+      <div class="entry-card">
+        <svg class="shp card-tag" aria-hidden="true"><use href="#sh-quarter"/></svg>
+        <span class="entry-num">05</span>
+        <span class="eyebrow">Modelling &amp; Performance · 10+ years</span>
+        <h3>In front of <em>the camera.</em></h3>
+        <p>A decade of represented work across runway, editorial and campaigns for global brands. London Fashion Week, international editorials and performance work. Full gallery and comp cards on the TCS Platform.</p>
+        <div class="entry-role">Represented model &amp; performer · Global brand campaigns</div>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-media">
+        <div class="ph" style="background:linear-gradient(135deg,#0e0e16,#1a1008)"></div>
+        <div class="grain"></div>
+        <svg class="shp" style="top:16%;right:10%;width:150px;height:150px;color:var(--red)" aria-hidden="true"><use href="#sh-circle"/></svg>
+      </div>
+      <div class="entry-card">
+        <svg class="shp card-tag" aria-hidden="true"><use href="#sh-quarter"/></svg>
+        <span class="entry-num">06</span>
+        <span class="eyebrow">Live Events &amp; AV</span>
+        <h3>Live, <em>festivals to Boiler Room.</em></h3>
+        <p>On the ground at festivals, galas and live activations including Outernet Live, where production rigour meets the energy of a live room.</p>
+        <div class="entry-role">Live events &amp; AV · Festival / gala / broadcast-adjacent</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CREDITS -->
+  <section class="credits" id="credits">
+    <svg class="shp csq" aria-hidden="true"><use href="#sh-square"/></svg>
+    <svg class="shp ccr" aria-hidden="true"><use href="#sh-circle"/></svg>
+    <svg class="shp cbar" aria-hidden="true"><use href="#sh-bar"/></svg>
+    <div class="eyebrow">The full record</div>
+    <h2>Credits, <em>complete.</em></h2>
+    <div class="credit-cols">
+      <div>
+        <div class="credit-group">
+          <h4>TV &amp; Film</h4>
+          <ul>
+            <li>The Unlikely Pilgrimage of Harold Fry <span>Base Runner &amp; 3rd AD · 2023</span></li>
+            <li>Love Is Blind S1 Reunion <span>Runner · 2024</span></li>
+            <li>90 Day Fiancé Tell All <span>Runner · 2025</span></li>
+            <li>A Long Way to Come Home <span>Location Manager · 2023</span></li>
+            <li>A Very Short Film About Longing <span>3rd AD &amp; PA · BBC · 2022</span></li>
+            <li>Count Abdulla <span>3rd AD · C4 · 2022</span></li>
+          </ul>
+        </div>
+        <div class="credit-group">
+          <h4>Commercial &amp; Branded</h4>
+          <ul>
+            <li>CoppaFeel! Campaign <span>Runner · PrettyBird · 2021</span></li>
+            <li>T.M.Lewin · We've Got Your Back <span>Runner · 2021</span></li>
+            <li>Kate Moss x Coach · The Rogue Bag <span>PA · Danson · 2021</span></li>
+            <li>Workplace from Meta <span>Runner · 1000heads · 2022</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="credit-group">
+          <h4>Music Video</h4>
+          <ul>
+            <li>BIA · London ft. J. Cole <span>Assistant Producer · 2022</span></li>
+            <li>Headie One · 2 Chains <span>PA · 2021</span></li>
+            <li>Odunsi · Half A Tab <span>Runner · PrettyBird · 2021</span></li>
+            <li>Kelvyn Colt · Problem Yeah I Know <span>PA · 2021</span></li>
+            <li>Kelvyn Colt · Rage <span>Runner · 2023</span></li>
+            <li>V9 · Change <span>Runner · GRM Daily · 2021</span></li>
+            <li>NSG · Tonight ft. Libianca &amp; Jae5 <span>Casting · 2023</span></li>
+          </ul>
+        </div>
+        <div class="credit-group">
+          <h4>Front of camera</h4>
+          <ul>
+            <li>Modelling · runway &amp; editorial <span>LFW · international editorials</span></li>
+            <li>Global brand campaigns <span>Represented work</span></li>
+            <li>Merchandising &amp; retail <span>Sainsbury's · Waitrose · A&amp;F</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <svg class="shp kcir" aria-hidden="true"><use href="#sh-circle"/></svg>
+    <svg class="shp kbar" aria-hidden="true"><use href="#sh-bar"/></svg>
+    <span class="eyebrow">Have something in mind?</span>
+    <h2>With Imagination.</h2>
+    <a class="pill" href="#book">Book Julian <svg class="arr" aria-hidden="true"><use href="#i-ur"/></svg></a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-col"><span>© 2026 Julian Yaw Ofori-Sey</span><span>Founder, The Creative Suppliers Ltd</span></div>
+  <div class="foot-col"><a href="index.html">TCS site</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="mailto:accounts@creativesuppliers.co">Contact</a></div>
+  <a href="#">Back to top <svg class="arr" aria-hidden="true"><use href="#i-up"/></svg></a>
+</footer>
+</body>
+</html>
