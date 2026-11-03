@@ -49,7 +49,7 @@ export const projects: Project[] = [
     summary: 'A music video built around atmosphere, colour and a distinct artist identity.', role: 'Production', image: yt('SOqQ8iQcHUc'), youtubeId: 'SOqQ8iQcHUc', externalUrl: 'https://www.youtube.com/watch?v=SOqQ8iQcHUc'
   },
   {
-    slug: 'kelvyn-colt-problem', title: 'Problem Yeah I Know', category: 'Music video', year: '2021', client: 'Kelvyn Colt',
+    slug: 'kelvyn-colt-problem', title: 'Problem Yeah I Know', category: 'Music video', year: '2022', client: 'Kelvyn Colt',
     summary: 'Music video production.', role: 'Production', image: yt('djdm3RiLcEQ'), youtubeId: 'djdm3RiLcEQ', externalUrl: 'https://www.youtube.com/watch?v=djdm3RiLcEQ'
   },
   {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     summary: 'A brand film for Workplace from Meta.', role: 'Production', image: yt('jWGh3ekwA30'), youtubeId: 'jWGh3ekwA30', externalUrl: 'https://www.youtube.com/watch?v=jWGh3ekwA30'
   },
   {
-    slug: 'nsg-tonight', title: 'Tonight', category: 'Music video', year: '2021', client: 'NSG ft. Libianca & Jae5',
+    slug: 'nsg-tonight', title: 'Tonight', category: 'Music video', year: '2023', client: 'NSG ft. Libianca & Jae5',
     summary: 'Music video production for a collaborative release.', role: 'Production', image: yt('7U8dPeTwGO0'), youtubeId: '7U8dPeTwGO0', externalUrl: 'https://www.youtube.com/watch?v=7U8dPeTwGO0'
   },
   {
