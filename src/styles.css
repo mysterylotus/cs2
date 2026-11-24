@@ -61,11 +61,26 @@
 .work-section-scroll{position:relative;height:100vh}
 .work-section-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
 .work-section-sticky .work-section{width:100%;padding-top:24px;padding-bottom:22px}
-.work-section-sticky .project-carousel{overflow-x:hidden;overflow-y:hidden;scrollbar-width:none;padding-bottom:10px}
+.work-section-sticky .project-carousel{overflow-x:hidden;overflow-y:hidden;scrollbar-width:none;padding-bottom:10px;scroll-behavior:auto;scroll-snap-type:none}
 .work-section-sticky .project-carousel::-webkit-scrollbar{display:none}
 .work-section-sticky .carousel-controls{margin-bottom:12px}
 @media(max-width:700px){
   .work-section-sticky .work-section{padding-top:18px;padding-bottom:16px}
   .work-section-sticky .work-toolbar{padding-bottom:12px}
   .work-section-sticky .project-carousel .project-card{flex-basis:88vw;width:88vw}
+}
+
+/* Reduced motion: no scroll hijacking, the carousel is a normal sideways scroller */
+.work-section-scroll.native{height:auto}
+.work-section-scroll.native .work-section-sticky{position:static;height:auto;overflow:visible}
+.work-section-scroll.native .project-carousel{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin}
+.work-section-scroll.native .project-carousel::-webkit-scrollbar{display:block;height:4px}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.revealed{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.reveal.revealed{opacity:1;transform:none;transition:none}
+  .card-image-wrap img,.talent-image img{transition:none}
 }

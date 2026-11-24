@@ -1,6 +1,33 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { projects, type Project } from './data/projects';
+
+// Horizontal pixels the work carousel moves for every vertical pixel scrolled.
+// Higher means a shorter scroll through the projects.
+const SCROLL_SPEED = 2.5;
+
+const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+type RevealProps = { as?: 'div' | 'section' | 'article'; className?: string; delay?: number; children: ReactNode };
+
+// Fades and lifts its content into place the first time it scrolls into view.
+// Shows straight away for visitors who prefer reduced motion.
+function Reveal({ as = 'div', className = '', delay = 0, children }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(prefersReducedMotion);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || shown) return;
+    if (!('IntersectionObserver' in window)) { setShown(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setShown(true); observer.disconnect(); }
+    }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shown]);
+  const Tag = as as 'div';
+  return <Tag ref={ref} className={`${className} reveal${shown ? ' revealed' : ''}`.trim()} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>{children}</Tag>;
+}
 
 function Header() {
   return <header className="site-header">
@@ -34,6 +61,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 function WorkPage() {
   const [filter, setFilter] = useState('All work');
+  const [native] = useState(prefersReducedMotion);
   const carouselRef = useRef<HTMLDivElement>(null);
   const scrollSectionRef = useRef<HTMLElement>(null);
   const categories = useMemo(() => ['All work', ...Array.from(new Set(projects.map((p) => p.category)))], []);
@@ -42,7 +70,7 @@ function WorkPage() {
   useEffect(() => {
     const section = scrollSectionRef.current;
     const carousel = carouselRef.current;
-    if (!section || !carousel) return;
+    if (!section || !carousel || native) return;
 
     let maxScroll = 0;
     let sectionTop = 0;
@@ -51,7 +79,7 @@ function WorkPage() {
     const measure = () => {
       maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
       sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      section.style.height = `${window.innerHeight + maxScroll}px`;
+      section.style.height = `${window.innerHeight + maxScroll / SCROLL_SPEED}px`;
       updatePosition();
     };
 
@@ -59,7 +87,7 @@ function WorkPage() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (!section || !carousel) return;
-        const progress = Math.min(maxScroll, Math.max(0, window.scrollY - sectionTop));
+        const progress = Math.min(maxScroll, Math.max(0, (window.scrollY - sectionTop) * SCROLL_SPEED));
         carousel.scrollLeft = progress;
       });
     };
@@ -72,7 +100,7 @@ function WorkPage() {
       window.removeEventListener('scroll', updatePosition);
       window.removeEventListener('resize', measure);
     };
-  }, [visible.length, filter]);
+  }, [visible.length, filter, native]);
 
   const moveCarousel = (direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -81,13 +109,23 @@ function WorkPage() {
     const slide = carousel.querySelector<HTMLElement>('.project-card');
     const distance = slide ? slide.getBoundingClientRect().width + 20 : carousel.clientWidth * 0.8;
     const nextScroll = Math.min(carousel.scrollWidth - carousel.clientWidth, Math.max(0, carousel.scrollLeft + distance * direction));
+    if (native) {
+      carousel.scrollTo({ left: nextScroll, behavior: 'smooth' });
+      return;
+    }
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: sectionTop + nextScroll, behavior: 'smooth' });
+    window.scrollTo({ top: sectionTop + nextScroll / SCROLL_SPEED, behavior: 'smooth' });
   };
 
   const changeFilter = (category: string) => {
     setFilter(category);
     if (carouselRef.current) carouselRef.current.scrollLeft = 0;
+    const section = scrollSectionRef.current;
+    if (!native && section) {
+      // A shorter list makes the section shorter, so pull the page back to its top edge.
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
+    }
   };
 
   return <>
@@ -96,21 +134,21 @@ function WorkPage() {
       <h1>Supporting<br /><em>creatives.</em></h1>
       <div className="intro-bottom"><p>Supplying businesses with creative direction, strategy and AV solutions, from brief to delivery.</p><span className="scroll-note">Creative thinking / Technical possibility<br />Scroll down to explore ↓</span></div>
     </section>
-    <section className="work-section-scroll" ref={scrollSectionRef} aria-label="Selected projects">
+    <section className={native ? 'work-section-scroll native' : 'work-section-scroll'} ref={scrollSectionRef} aria-label="Selected projects">
       <div className="work-section-sticky">
         <div className="work-section">
           <div className="work-toolbar">
             <span className="section-label">Projects / {String(visible.length).padStart(2, '0')}</span>
             <div className="filters" aria-label="Filter projects">{categories.map((category) => <button key={category} onClick={() => changeFilter(category)} className={filter === category ? 'filter active' : 'filter'}>{category}</button>)}</div>
           </div>
-          <div className="carousel-controls"><span className="carousel-hint">Scroll down to move through the projects</span><div className="carousel-buttons"><button type="button" aria-label="Previous projects" onClick={() => moveCarousel(-1)} className="carousel-button">←</button><button type="button" aria-label="Next projects" onClick={() => moveCarousel(1)} className="carousel-button">→</button></div></div>
+          <div className="carousel-controls"><span className="carousel-hint">{native ? 'Swipe or use the arrows to move through the projects' : 'Scroll down to move through the projects'}</span><div className="carousel-buttons"><button type="button" aria-label="Previous projects" onClick={() => moveCarousel(-1)} className="carousel-button">←</button><button type="button" aria-label="Next projects" onClick={() => moveCarousel(1)} className="carousel-button">→</button></div></div>
           <div className="project-carousel" ref={carouselRef} aria-label="Project carousel">
             {visible.map((project) => <ProjectCard key={project.slug} project={project} index={projects.indexOf(project)} />)}
           </div>
         </div>
       </div>
     </section>
-    <section className="contact-band"><span className="eyebrow">Have something in mind?</span><a href="mailto:accounts@creativesuppliers.co">Let's make it happen <span>↗</span></a></section>
+    <Reveal as="section" className="contact-band"><span className="eyebrow">Have something in mind?</span><a href="mailto:accounts@creativesuppliers.co">Let's make it happen <span>↗</span></a></Reveal>
   </>;
 }
 function ProjectPage() {
@@ -122,9 +160,9 @@ function ProjectPage() {
   const next = projects[(index + 1) % projects.length];
   return <main className="project-detail">
     <div className="detail-topline"><Link to="/" className="back-link">← All work</Link><span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><span>{project.category}{project.year ? ` / ${project.year}` : ''}</span></div>
-    <section className="detail-heading"><div className="eyebrow">Project / {project.category}</div><h1>{project.client || project.title}<br /><em>{project.client ? project.title : ''}</em></h1><p className="detail-summary">{project.summary}</p></section>
-    <div className="detail-hero"><img src={project.image} alt={project.client || project.title} onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85'; }} /></div>
-    <section className="detail-content"><div className="detail-meta"><div><span className="meta-label">Category</span><strong>{project.category}</strong></div>{project.year && <div><span className="meta-label">Year</span><strong>{project.year}</strong></div>}{project.role && <div><span className="meta-label">Role</span><strong>{project.role}</strong></div>}</div>
+    <Reveal as="section" className="detail-heading"><div className="eyebrow">Project / {project.category}</div><h1>{project.client || project.title}<br /><em>{project.client ? project.title : ''}</em></h1><p className="detail-summary">{project.summary}</p></Reveal>
+    <Reveal className="detail-hero"><img src={project.image} alt={project.client || project.title} onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85'; }} /></Reveal>
+    <Reveal as="section" className="detail-content"><div className="detail-meta"><div><span className="meta-label">Category</span><strong>{project.category}</strong></div>{project.year && <div><span className="meta-label">Year</span><strong>{project.year}</strong></div>}{project.role && <div><span className="meta-label">Role</span><strong>{project.role}</strong></div>}</div>
       <div className="detail-copy">
         <span className="eyebrow">The project</span>
         <div>
@@ -153,13 +191,13 @@ function ProjectPage() {
           )}
         </div>
       </div>
-    </section>
+    </Reveal>
     <Link to={`/work/${next.slug}`} className="next-project"><div><span className="eyebrow">Next project</span><h2>{next.client || next.title}</h2><p>{next.title}</p></div><span className="next-arrow">↗</span></Link>
   </main>;
 }
 
 function AboutPage() {
-  return <main className="about-page"><div className="eyebrow">About Creative Suppliers</div><h1>Good work starts<br />with <em>good people.</em></h1><div className="about-body"><p>Creative Suppliers is an independent production and creative support company working across film, television, music, branded content, talent and live experiences.</p><p>We connect ideas with the right people and practical production expertise, helping ambitious work move from first conversation to final delivery.</p><a className="text-link" href="mailto:accounts@creativesuppliers.co">Tell us what you are working on <span>↗</span></a></div><div className="about-services"><div><span>01</span><h2>Production</h2><p>Film, television, music video and commercial production support.</p></div><div><span>02</span><h2>Talent</h2><p>Model and performer representation, casting and creative collaboration.</p></div><div><span>03</span><h2>Live and media</h2><p>Live events, audiovisual experiences and moving image.</p></div></div></main>;
+  return <main className="about-page"><div className="eyebrow">About Creative Suppliers</div><h1>Good work starts<br />with <em>good people.</em></h1><Reveal className="about-body"><p>Creative Suppliers is an independent production and creative support company working across film, television, music, branded content, talent and live experiences.</p><p>We connect ideas with the right people and practical production expertise, helping ambitious work move from first conversation to final delivery.</p><a className="text-link" href="mailto:accounts@creativesuppliers.co">Tell us what you are working on <span>↗</span></a></Reveal><div className="about-services"><Reveal><span>01</span><h2>Production</h2><p>Film, television, music video and commercial production support.</p></Reveal><Reveal delay={90}><span>02</span><h2>Talent</h2><p>Model and performer representation, casting and creative collaboration.</p></Reveal><Reveal delay={180}><span>03</span><h2>Live and media</h2><p>Live events, audiovisual experiences and moving image.</p></Reveal></div></main>;
 }
 
 type TalentProfile = { name: string; category: string; location: string; image: string; note: string };
@@ -194,10 +232,10 @@ function TalentPage() {
     <section className="talent-roster" aria-label="Talent roster">
       <div className="talent-toolbar"><div className="talent-filters" aria-label="Filter talent">{categories.map((item) => <button key={item} className={category === item ? 'talent-filter active' : 'talent-filter'} onClick={() => setCategory(item)}>{item}</button>)}</div><label className="talent-search"><span>Search roster</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name or category" aria-label="Search talent by name or category" /></label></div>
       <div className="talent-results-line"><span>Talent / {String(visible.length).padStart(2, '0')}</span><span>Selected profiles</span></div>
-      {visible.length ? <div className="talent-grid">{visible.map((profile, index) => <article className="talent-card" key={profile.name}><a className="talent-image" href={`mailto:accounts@creativesuppliers.co?subject=${encodeURIComponent(`Enquiry about ${profile.name}`)}`} aria-label={`Enquire about ${profile.name}`}><img src={profile.image} alt="Talent portfolio placeholder" loading={index < 4 ? 'eager' : 'lazy'} /><span className="talent-card-arrow">↗</span></a><div className="talent-card-caption"><div><h2>{profile.name}</h2><p>{profile.note}</p></div><span>{profile.category}</span></div><div className="talent-card-meta"><span>{profile.location}</span><a href={`mailto:accounts@creativesuppliers.co?subject=${encodeURIComponent(`Enquiry about ${profile.name}`)}`}>Profile / Enquire ↗</a></div></article>)}</div> : <p className="talent-empty">No profiles match your search. Try another name or category.</p>}
+      {visible.length ? <div className="talent-grid">{visible.map((profile, index) => <Reveal as="article" className="talent-card" key={profile.name} delay={(index % 4) * 70}><a className="talent-image" href={`mailto:accounts@creativesuppliers.co?subject=${encodeURIComponent(`Enquiry about ${profile.name}`)}`} aria-label={`Enquire about ${profile.name}`}><img src={profile.image} alt="Talent portfolio placeholder" loading={index < 4 ? 'eager' : 'lazy'} /><span className="talent-card-arrow">↗</span></a><div className="talent-card-caption"><div><h2>{profile.name}</h2><p>{profile.note}</p></div><span>{profile.category}</span></div><div className="talent-card-meta"><span>{profile.location}</span><a href={`mailto:accounts@creativesuppliers.co?subject=${encodeURIComponent(`Enquiry about ${profile.name}`)}`}>Profile / Enquire ↗</a></div></Reveal>)}</div> : <p className="talent-empty">No profiles match your search. Try another name or category.</p>}
       <p className="talent-note">Portfolio preview. Replace the sample profile names and images with your represented talent before publishing.</p>
     </section>
-    <section className="talent-cta"><div><span className="eyebrow">Casting or booking</span><h2>Looking for<br /><em>the right fit?</em></h2></div><a href="mailto:accounts@creativesuppliers.co?subject=Talent%20booking%20enquiry">Talk to our team <span>↗</span></a></section>
+    <Reveal as="section" className="talent-cta"><div><span className="eyebrow">Casting or booking</span><h2>Looking for<br /><em>the right fit?</em></h2></div><a href="mailto:accounts@creativesuppliers.co?subject=Talent%20booking%20enquiry">Talk to our team <span>↗</span></a></Reveal>
   </main>;
 }
 
