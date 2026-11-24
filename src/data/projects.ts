@@ -35,13 +35,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'harold-fry', title: 'The Unlikely Pilgrimage of Harold Fry', category: 'Feature film', year: '2023', client: 'Film4 / BFI',
-    summary: 'Feature film production starring Jim Broadbent.', role: 'Base runner',
+    summary: 'Feature film production starring Jim Broadbent.', role: 'Base runner, promoted to third assistant director',
     image: 'https://m.media-amazon.com/images/M/MV5BMjEyNzg2NTYtZDlhOS00OWNiLWE4ODktOGEzMzYxMTZlYjUxXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_.jpg',
     externalUrl: 'https://www.imdb.com/title/tt10048004/', featured: true,
-    details: ['Feature film directed by Hettie Macdonald.', 'Production credit: base runner.']
+    details: ['Feature film directed by Hettie Macdonald.', 'Production credit: base runner, promoted to third assistant director during the production.']
   },
   {
-    slug: 'headie-one-2-chains', title: '2 Chains', category: 'Music video', year: '2021', client: 'Headie One',
+    slug: 'headie-one-2-chains', title: '2 Chainz', category: 'Music video', year: '2021', client: 'Headie One',
     summary: 'Music video for Headie One.', image: yt('In1dvR1QUig'), youtubeId: 'In1dvR1QUig', externalUrl: 'https://www.youtube.com/watch?v=In1dvR1QUig', featured: true
   },
   {
@@ -61,24 +61,24 @@ export const projects: Project[] = [
     summary: 'Music video for Kelvyn Colt.', role: 'Runner', image: yt('MZ6_srIPJeM'), youtubeId: 'MZ6_srIPJeM', externalUrl: 'https://www.youtube.com/watch?v=MZ6_srIPJeM'
   },
   {
-    slug: 'coppafeel-prettybird', title: 'PrettyBird', category: 'Branded film', year: '2021', client: 'CoppaFeel!',
-    summary: 'Branded film for CoppaFeel!, produced by PrettyBird.', role: 'Production runner', image: yt('6GyXY9CYZLo'), youtubeId: '6GyXY9CYZLo', externalUrl: 'https://www.youtube.com/watch?v=6GyXY9CYZLo', featured: true
+    slug: 'coppafeel-prettybird', title: 'Know Yourself', category: 'Branded film', year: '2021', client: 'CoppaFeel!',
+    summary: 'Branded film for CoppaFeel!, produced by PrettyBird.', role: 'Production runner', image: yt('yLwtzZ6mpig'), youtubeId: 'yLwtzZ6mpig', externalUrl: 'https://www.youtube.com/watch?v=yLwtzZ6mpig', featured: true
   },
   {
     slug: 'tm-lewin-back', title: "We've Got Your Back", category: 'Commercial', year: '2021', client: 'T.M.Lewin',
-    summary: 'Commercial for T.M.Lewin, directed by Helena Charlton Jones.', role: 'Runner', image: yt('m_bwPls_gAQ'), youtubeId: 'm_bwPls_gAQ', externalUrl: 'https://www.youtube.com/watch?v=m_bwPls_gAQ'
+    summary: 'Commercial for T.M.Lewin, directed by Helena Charlton-Jones.', role: 'Runner', image: yt('6fl8NQQGT1A'), youtubeId: '6fl8NQQGT1A', externalUrl: 'https://www.youtube.com/watch?v=6fl8NQQGT1A'
   },
   {
     slug: 'kate-moss-coach', title: 'The Rogue Bag', category: 'Fashion film', year: '2021', client: 'Kate Moss x Coach',
-    summary: "Campaign for Coach's Rogue bag, directed by Juergen Teller.", role: 'Production assistant', image: yt('BPXtVB2Qp-I'), youtubeId: 'BPXtVB2Qp-I', externalUrl: 'https://www.youtube.com/watch?v=BPXtVB2Qp-I', featured: true
+    summary: "Campaign for Coach's Rogue bag, directed by Juergen Teller.", role: 'Production assistant', image: yt('GgwZup_H540'), youtubeId: 'GgwZup_H540', externalUrl: 'https://www.youtube.com/watch?v=GgwZup_H540', featured: true
   },
   {
     slug: 'workplace-meta', title: 'Workplace', category: 'Branded content', year: '2022', client: 'Meta',
-    summary: 'Marketing materials for Workplace from Meta.', role: 'Runner', image: yt('jWGh3ekwA30'), youtubeId: 'jWGh3ekwA30', externalUrl: 'https://www.youtube.com/watch?v=jWGh3ekwA30'
+    summary: 'Marketing materials for Workplace from Meta.', role: 'Runner', image: yt('BcsYoDv6d_8'), youtubeId: 'BcsYoDv6d_8', externalUrl: 'https://www.youtube.com/watch?v=BcsYoDv6d_8'
   },
   {
     slug: 'nsg-tonight', title: 'Tonight', category: 'Music video', year: '2023', client: 'NSG ft. Libianca & Jae5',
-    summary: 'Music video for NSG featuring Libianca and Jae5.', role: 'Casting', image: yt('7U8dPeTwGO0'), youtubeId: '7U8dPeTwGO0', externalUrl: 'https://www.youtube.com/watch?v=7U8dPeTwGO0'
+    summary: 'Music video for NSG featuring Libianca and Jae5.', role: 'Casting assistant', image: yt('SGYgVuRsvY8'), youtubeId: 'SGYgVuRsvY8', externalUrl: 'https://www.youtube.com/watch?v=SGYgVuRsvY8'
   },
   {
     slug: 'very-short-film-about-longing', title: 'A Very Short Film About Longing', category: 'Television', year: '2022', client: 'BBC / DMC Films',
@@ -88,7 +88,7 @@ export const projects: Project[] = [
   {
     slug: 'count-abdulla', title: 'Count Abdulla', category: 'Television', year: '2022', client: 'Fudge Park / ITVX',
     summary: 'Scripted television production directed by Asim Abbasi.', role: 'Third assistant director, promoted to second assistant director during the shoot',
-    image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85', externalUrl: 'https://www.youtube.com/watch?v=Xw78Tj1J-hU'
+    image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85', externalUrl: 'https://www.youtube.com/watch?v=EjkSTLmPbI8'
   },
   {
     slug: 'long-way-home', title: 'A Long Way to Come Home', category: 'Television', year: '2023',
