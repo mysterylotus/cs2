@@ -296,7 +296,7 @@ function LandingPage() {
     <div className="lp-stage">
       <header className="lp-header" style={{ opacity: headerOpacity }}>
         <img src="/cs-logo.png" alt="Creative Suppliers" className="lp-logo" />
-        <div className="lp-header-meta"><span>Est. 2024</span><span>Worldwide</span></div>
+        <div className="lp-header-meta"><span>Est. 2023</span><span>Worldwide</span></div>
       </header>
 
       <div className="lp-grid" aria-hidden={gridEased > 0.6}>
