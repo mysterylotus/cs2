@@ -319,7 +319,6 @@ function LandingPage() {
   }, []);
 
   useEffect(() => {
-    if (reduced) return;
     let frame = 0;
     const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setScrollY(window.scrollY)); };
     const onResize = () => setView({ w: window.innerWidth, h: window.innerHeight });
@@ -327,7 +326,7 @@ function LandingPage() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); };
-  }, [reduced]);
+  }, []);
 
   // Each bird starts on top of its tile. Layout offsets ignore the tile's scroll transform,
   // so they always give the tile's resting position.
@@ -354,13 +353,18 @@ function LandingPage() {
   const hintOpacity = Math.max(0, 1 - gridRaw * 6);
   const menuLive = splashEased > 0.45;
 
+  // Once the menu has had its turn the paper page rises over the stage; the stage sinks back and fades as it does.
+  const stageHeight = reduced ? vh : vh * 2.95;
+  const covered = Math.min(Math.max((scrollY - (stageHeight - vh)) / vh, 0), 1);
+
   // Birds hop off their tiles as the tiles part, then drift down the page for the rest of the scroll.
   const t = reduced ? 0 : scrollY / vh;
   const flight = Math.min(t / 1.95, 1);
   const leap = smoothstep((t - 0.04) / 0.55);
 
-  return <div className="lp" style={{ height: reduced ? '100vh' : '295vh' }}>
-    <div className="lp-stage">
+  return <>
+  <div className="lp" style={{ height: stageHeight }}>
+    <div className="lp-stage" style={{ opacity: 1 - covered * 0.7, transform: `scale(${1 - covered * 0.05})`, visibility: covered >= 1 ? 'hidden' : 'visible' }}>
       <header className="lp-header" style={{ opacity: headerOpacity }}>
         <img src="/cs-logo.png" alt="Creative Suppliers" className="lp-logo" />
         <div className="lp-header-meta"><span>Est. 2023</span><span>Worldwide</span></div>
@@ -421,6 +425,28 @@ function LandingPage() {
         <div className="lp-bottom"><img src="/cs-logo.png" alt="Creative Suppliers" /><span>©{new Date().getFullYear()}</span></div>
       </div>
     </div>
+  </div>
+  <LandingPaper />
+  </>;
+}
+
+// The current paper-and-ink page, minus the carousel (that lives on /work). It rises over the black stage.
+function LandingPaper() {
+  return <div className="lp-paper">
+    <Header />
+    <section className="work-intro">
+      <div className="eyebrow"><span className="status-dot" /> Independent thinking. Connected delivery. <span className="intro-year">London / Worldwide</span></div>
+      <h1>Supporting<br /><em>creatives.</em></h1>
+      <div className="intro-bottom"><p>Supplying businesses with creative direction, strategy and AV solutions, from brief to delivery.</p><span className="scroll-note">Creative thinking / Technical possibility</span></div>
+    </section>
+    <section className="about-page lp-about">
+      <div className="eyebrow">What we do</div>
+      <Reveal className="about-body"><p>Creative Suppliers is an independent production and creative support company working across film, television, music, branded content, talent and live experiences.</p><Link className="text-link" to="/about">More about us <span>↗</span></Link></Reveal>
+      <div className="about-services"><Reveal><span>01</span><h2>Production</h2><p>Film, television, music video and commercial production support.</p></Reveal><Reveal delay={90}><span>02</span><h2>Talent</h2><p>Model and performer representation, casting and creative collaboration.</p></Reveal><Reveal delay={180}><span>03</span><h2>Live and media</h2><p>Live events, audiovisual experiences and moving image.</p></Reveal></div>
+    </section>
+    <Reveal as="section" className="lp-work-link-wrap"><Link to="/work" className="lp-work-link"><span>Selected work</span><b>↗</b></Link></Reveal>
+    <Reveal as="section" className="contact-band"><span className="eyebrow">Have something in mind?</span><a href="mailto:accounts@creativesuppliers.co?subject=Consultation">Contact us for a consultation <span>↗</span></a></Reveal>
+    <Footer />
   </div>;
 }
 
