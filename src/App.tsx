@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { projects, type Project } from './data/projects';
 
@@ -251,22 +251,67 @@ const LANDING_NAV: LandingLink[] = [
   { label: 'Contact', href: MAIL },
 ];
 
+// Files the landing page looks for in /public/landing. Any that are missing are skipped
+// and the tile keeps its project still, so the page works before the artwork arrives.
+const LOGO_VIDEO = ['/landing/logo-loop.mp4', '/landing/logo-loop.webm'];
+const BIRD_FILES = {
+  nightjar: ['/landing/nightjar.svg', '/landing/nightjar.png'],
+  owl: ['/landing/owl.svg', '/landing/owl.png'],
+};
+type BirdName = keyof typeof BIRD_FILES;
+
 // Grid layout and exit direction (in vw / vh) for each tile as the page scrolls.
-const LANDING_CELLS = [
-  { slug: 'kelvyn-colt-problem', col: '1 / 3', row: '1', exitX: -115, exitY: -28 },
-  { slug: 'headie-one-2-chains', col: '3', row: '1', exitX: 8, exitY: -115 },
+// `role` marks the tiles that hold the animated logo and the two birds.
+type LandingCell = { slug: string; col: string; row: string; exitX: number; exitY: number; role?: 'logo' | BirdName };
+const LANDING_CELLS: LandingCell[] = [
+  { slug: 'kelvyn-colt-problem', col: '1 / 3', row: '1', exitX: -115, exitY: -28, role: 'logo' },
+  { slug: 'headie-one-2-chains', col: '3', row: '1', exitX: 8, exitY: -115, role: 'nightjar' },
   { slug: 'harold-fry', col: '4', row: '1 / 3', exitX: 115, exitY: -12 },
-  { slug: 'odunsi-half-a-tab', col: '1', row: '2', exitX: -115, exitY: 90 },
+  { slug: 'odunsi-half-a-tab', col: '1', row: '2', exitX: -115, exitY: 90, role: 'owl' },
   { slug: 'kate-moss-coach', col: '2 / 4', row: '2', exitX: 6, exitY: 115 },
 ];
 
+// Where each bird ends up as the page scrolls (fraction of viewport width) and how it banks.
+const BIRD_FLIGHT: Record<BirdName, { endX: number; lean: number; phase: number }> = {
+  nightjar: { endX: 0.9, lean: 16, phase: 0 },
+  owl: { endX: 0.036, lean: -16, phase: 2.1 },
+};
+
 const smoothstep = (t: number) => { const c = Math.max(0, Math.min(t, 1)); return c * c * (3 - 2 * c); };
+
+// Returns the first file in the list that really exists as the given kind of media.
+// A host that answers unknown paths with the home page is caught by the content-type check.
+function useFirstAsset(candidates: string[], kind: 'image' | 'video') {
+  const [found, setFound] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      for (const src of candidates) {
+        try {
+          const res = await fetch(src, { method: 'HEAD' });
+          if (res.ok && (res.headers.get('content-type') || '').startsWith(`${kind}/`)) { if (live) setFound(src); return; }
+        } catch { /* try the next file */ }
+      }
+    })();
+    return () => { live = false; };
+  }, [candidates, kind]);
+  return found;
+}
+
+type PerchRect = { cx: number; cy: number; size: number };
 
 function LandingPage() {
   const [reduced] = useState(prefersReducedMotion);
   const [scrollY, setScrollY] = useState(0);
-  const [vh, setVh] = useState(typeof window === 'undefined' ? 800 : window.innerHeight);
+  const [view, setView] = useState({ w: typeof window === 'undefined' ? 1280 : window.innerWidth, h: typeof window === 'undefined' ? 800 : window.innerHeight });
   const [hovered, setHovered] = useState<number | null>(null);
+  const [perches, setPerches] = useState<Partial<Record<BirdName, PerchRect>>>({});
+  const cellRefs = useRef<(HTMLElement | null)[]>([]);
+  const vh = view.h;
+
+  const logoVideo = useFirstAsset(LOGO_VIDEO, 'video');
+  const birdSrc: Record<BirdName, string | null> = { nightjar: useFirstAsset(BIRD_FILES.nightjar, 'image'), owl: useFirstAsset(BIRD_FILES.owl, 'image') };
+  const birdKey = `${birdSrc.nightjar}|${birdSrc.owl}`;
 
   useEffect(() => {
     document.documentElement.style.background = '#000';
@@ -277,12 +322,29 @@ function LandingPage() {
     if (reduced) return;
     let frame = 0;
     const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setScrollY(window.scrollY)); };
-    const onResize = () => setVh(window.innerHeight);
+    const onResize = () => setView({ w: window.innerWidth, h: window.innerHeight });
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); };
   }, [reduced]);
+
+  // Each bird starts on top of its tile. Layout offsets ignore the tile's scroll transform,
+  // so they always give the tile's resting position.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const next: Partial<Record<BirdName, PerchRect>> = {};
+      LANDING_CELLS.forEach((cell, i) => {
+        const el = cellRefs.current[i];
+        if (!el || (cell.role !== 'nightjar' && cell.role !== 'owl')) return;
+        next[cell.role] = { cx: el.offsetLeft + el.offsetWidth / 2, cy: 66 + el.offsetTop + el.offsetHeight / 2, size: Math.min(el.offsetWidth, el.offsetHeight) * 0.72 };
+      });
+      setPerches(next);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [birdKey]);
 
   // The grid leaves during the first screen of scrolling and the big menu arrives behind it.
   const gridRaw = reduced ? 1 : Math.min(scrollY / vh, 1);
@@ -291,6 +353,11 @@ function LandingPage() {
   const headerOpacity = Math.max(0, 1 - splashEased * 5);
   const hintOpacity = Math.max(0, 1 - gridRaw * 6);
   const menuLive = splashEased > 0.45;
+
+  // Birds hop off their tiles as the tiles part, then drift down the page for the rest of the scroll.
+  const t = reduced ? 0 : scrollY / vh;
+  const flight = Math.min(t / 1.95, 1);
+  const leap = smoothstep((t - 0.04) / 0.55);
 
   return <div className="lp" style={{ height: reduced ? '100vh' : '295vh' }}>
     <div className="lp-stage">
@@ -303,14 +370,42 @@ function LandingPage() {
         {LANDING_CELLS.map((cell, i) => {
           const project = projects.find((p) => p.slug === cell.slug);
           if (!project) return null;
-          return <Link key={cell.slug} to={`/work/${project.slug}`} tabIndex={gridEased < 0.3 ? 0 : -1} className="lp-cell"
-            style={{ gridColumn: cell.col, gridRow: cell.row, transform: `translate(${cell.exitX * gridEased}vw, ${cell.exitY * gridEased}vh) scale(${1 - gridEased * 0.06})`, opacity: Math.max(0, 1 - gridEased * 1.3), pointerEvents: gridEased < 0.3 ? 'auto' : 'none' }}>
+          const style = { gridColumn: cell.col, gridRow: cell.row, transform: `translate(${cell.exitX * gridEased}vw, ${cell.exitY * gridEased}vh) scale(${1 - gridEased * 0.06})`, opacity: Math.max(0, 1 - gridEased * 1.3), pointerEvents: (gridEased < 0.3 ? 'auto' : 'none') as 'auto' | 'none' };
+          const setRef = (el: HTMLElement | null) => { cellRefs.current[i] = el; };
+          const index = <span className="lp-cell-index">{String(i + 1).padStart(2, '0')}</span>;
+
+          if (cell.role === 'logo' && logoVideo) {
+            return <div key={cell.slug} ref={setRef} className="lp-cell lp-cell-logo" style={style}>
+              <video src={logoVideo} autoPlay muted loop playsInline preload="auto" aria-label="Creative Suppliers animated logo" />
+              {index}
+            </div>;
+          }
+          if ((cell.role === 'nightjar' || cell.role === 'owl') && birdSrc[cell.role]) {
+            return <div key={cell.slug} ref={setRef} className="lp-cell lp-cell-perch" style={style}>{index}</div>;
+          }
+          return <Link key={cell.slug} to={`/work/${project.slug}`} ref={setRef} tabIndex={gridEased < 0.3 ? 0 : -1} className="lp-cell" style={style}>
             <img src={project.image} alt="" loading="eager" />
-            <span className="lp-cell-index">{String(i + 1).padStart(2, '0')}</span>
+            {index}
             <span className="lp-cell-label">{project.client || project.title}<em>{project.category}</em></span>
           </Link>;
         })}
       </div>
+
+      {!reduced && <div className="lp-birds" aria-hidden="true">
+        {(Object.keys(BIRD_FLIGHT) as BirdName[]).map((name) => {
+          const src = birdSrc[name];
+          const perch = perches[name];
+          if (!src || !perch) return null;
+          const { endX, lean, phase } = BIRD_FLIGHT[name];
+          const x = perch.cx + (endX * view.w - perch.cx) * leap + Math.sin(t * 4 + phase) * view.w * 0.012 * leap;
+          const y = perch.cy + (vh * 0.8 - perch.cy) * (leap * 0.5 + flight * 0.5) - Math.sin(Math.PI * leap) * vh * 0.1;
+          const rotate = lean * leap + Math.sin(t * 3 + phase) * 8 * leap;
+          const scale = 1 - 0.4 * leap;
+          return <div key={name} className="lp-bird" style={{ width: perch.size, height: perch.size, transform: `translate(${x - perch.size / 2}px, ${y - perch.size / 2}px) rotate(${rotate}deg) scale(${scale})` }}>
+            <img src={src} alt="" />
+          </div>;
+        })}
+      </div>}
 
       <div className="lp-hint" style={{ opacity: hintOpacity }}><span /> Scroll</div>
 

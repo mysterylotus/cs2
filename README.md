@@ -27,3 +27,11 @@ The work index and project detail page layout are inspired by the general editor
 ## Talent roster
 
 The `/talent` page includes sample profile cards to demonstrate the layout. Replace the sample names and image URLs in `src/App.tsx` with approved talent names and images before publishing. The search and category filters work locally.
+
+## Landing page artwork
+
+The homepage tiles pick up these files if they exist in `public/landing/` (any that are missing are skipped and the tile keeps its project still):
+
+- `logo-loop.mp4` or `logo-loop.webm` — animated logo, plays muted on loop in the top-left tile
+- `nightjar.svg` or `nightjar.png` — transparent artwork, leaps out of the top-middle tile on scroll
+- `owl.svg` or `owl.png` — transparent artwork, leaps out of the bottom-left tile on scroll
