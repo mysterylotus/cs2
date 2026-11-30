@@ -33,7 +33,7 @@ function Header() {
   return <header className="site-header">
     <Link to="/" className="wordmark" aria-label="Creative Suppliers home">CREATIVE<br />SUPPLIERS<span className="wordmark-dot">.</span></Link>
     <nav className="main-nav" aria-label="Main navigation">
-      <Link to="/">Work <span className="nav-count">({String(projects.length).padStart(2, '0')})</span></Link>
+      <Link to="/work">Work <span className="nav-count">({String(projects.length).padStart(2, '0')})</span></Link>
       <Link to="/talent">Talent</Link>
       <Link to="/about">About</Link>
       <a href="mailto:accounts@creativesuppliers.co">Contact <span className="nav-arrow">↗</span></a>
@@ -159,7 +159,7 @@ function ProjectPage() {
   if (!project) return <Navigate to="/" replace />;
   const next = projects[(index + 1) % projects.length];
   return <main className="project-detail">
-    <div className="detail-topline"><Link to="/" className="back-link">← All work</Link><span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><span>{project.category}{project.year ? ` / ${project.year}` : ''}</span></div>
+    <div className="detail-topline"><Link to="/work" className="back-link">← All work</Link><span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><span>{project.category}{project.year ? ` / ${project.year}` : ''}</span></div>
     <Reveal as="section" className="detail-heading"><div className="eyebrow">Project / {project.category}</div><h1>{project.client || project.title}<br /><em>{project.client ? project.title : ''}</em></h1><p className="detail-summary">{project.summary}</p></Reveal>
     <Reveal className="detail-hero"><img src={project.image} alt={project.client || project.title} onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1800&q=85'; }} /></Reveal>
     <Reveal as="section" className="detail-content"><div className="detail-meta"><div><span className="meta-label">Category</span><strong>{project.category}</strong></div>{project.year && <div><span className="meta-label">Year</span><strong>{project.year}</strong></div>}{project.role && <div><span className="meta-label">Role</span><strong>{project.role}</strong></div>}</div>
@@ -239,10 +239,104 @@ function TalentPage() {
   </main>;
 }
 
-function App() {
-  const location = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); if (location.pathname === '/') document.title = 'Creative Suppliers | Selected Work'; }, [location.pathname]);
-  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
+const MAIL = 'mailto:accounts@creativesuppliers.co';
+
+type LandingLink = { label: string; to?: string; href?: string };
+const LANDING_NAV: LandingLink[] = [
+  { label: 'For Talent', to: '/talent' },
+  { label: 'For Brands', to: '/work' },
+  { label: 'For Enterprise', href: `${MAIL}?subject=Enterprise%20enquiry` },
+  { label: 'About', to: '/about' },
+  { label: 'Careers', href: `${MAIL}?subject=Careers` },
+  { label: 'Contact', href: MAIL },
+];
+
+// Grid layout and exit direction (in vw / vh) for each tile as the page scrolls.
+const LANDING_CELLS = [
+  { slug: 'kelvyn-colt-problem', col: '1 / 3', row: '1', exitX: -115, exitY: -28 },
+  { slug: 'headie-one-2-chains', col: '3', row: '1', exitX: 8, exitY: -115 },
+  { slug: 'harold-fry', col: '4', row: '1 / 3', exitX: 115, exitY: -12 },
+  { slug: 'odunsi-half-a-tab', col: '1', row: '2', exitX: -115, exitY: 90 },
+  { slug: 'kate-moss-coach', col: '2 / 4', row: '2', exitX: 6, exitY: 115 },
+];
+
+const smoothstep = (t: number) => { const c = Math.max(0, Math.min(t, 1)); return c * c * (3 - 2 * c); };
+
+function LandingPage() {
+  const [reduced] = useState(prefersReducedMotion);
+  const [scrollY, setScrollY] = useState(0);
+  const [vh, setVh] = useState(typeof window === 'undefined' ? 800 : window.innerHeight);
+  const [hovered, setHovered] = useState<number | null>(null);
+
+  useEffect(() => {
+    document.documentElement.style.background = '#000';
+    return () => { document.documentElement.style.background = ''; };
+  }, []);
+
+  useEffect(() => {
+    if (reduced) return;
+    let frame = 0;
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setScrollY(window.scrollY)); };
+    const onResize = () => setVh(window.innerHeight);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); };
+  }, [reduced]);
+
+  // The grid leaves during the first screen of scrolling and the big menu arrives behind it.
+  const gridRaw = reduced ? 1 : Math.min(scrollY / vh, 1);
+  const gridEased = smoothstep(Math.max(0, (gridRaw - 0.12) / 0.88));
+  const splashEased = reduced ? 1 : smoothstep(Math.min(Math.max(0, (scrollY - vh * 0.32) / (vh * 0.68)), 1));
+  const headerOpacity = Math.max(0, 1 - splashEased * 5);
+  const hintOpacity = Math.max(0, 1 - gridRaw * 6);
+  const menuLive = splashEased > 0.45;
+
+  return <div className="lp" style={{ height: reduced ? '100vh' : '295vh' }}>
+    <div className="lp-stage">
+      <header className="lp-header" style={{ opacity: headerOpacity }}>
+        <img src="/cs-logo.png" alt="Creative Suppliers" className="lp-logo" />
+        <div className="lp-header-meta"><span>Est. 2024</span><span>Worldwide</span></div>
+      </header>
+
+      <div className="lp-grid" aria-hidden={gridEased > 0.6}>
+        {LANDING_CELLS.map((cell, i) => {
+          const project = projects.find((p) => p.slug === cell.slug);
+          if (!project) return null;
+          return <Link key={cell.slug} to={`/work/${project.slug}`} tabIndex={gridEased < 0.3 ? 0 : -1} className="lp-cell"
+            style={{ gridColumn: cell.col, gridRow: cell.row, transform: `translate(${cell.exitX * gridEased}vw, ${cell.exitY * gridEased}vh) scale(${1 - gridEased * 0.06})`, opacity: Math.max(0, 1 - gridEased * 1.3), pointerEvents: gridEased < 0.3 ? 'auto' : 'none' }}>
+            <img src={project.image} alt="" loading="eager" />
+            <span className="lp-cell-index">{String(i + 1).padStart(2, '0')}</span>
+            <span className="lp-cell-label">{project.client || project.title}<em>{project.category}</em></span>
+          </Link>;
+        })}
+      </div>
+
+      <div className="lp-hint" style={{ opacity: hintOpacity }}><span /> Scroll</div>
+
+      <div className="lp-splash" style={{ opacity: Math.min(splashEased * 1.4, 1), transform: `translateY(${(1 - Math.min(splashEased * 1.6, 1)) * 38}px)`, pointerEvents: menuLive ? 'auto' : 'none' }} onMouseLeave={() => setHovered(null)}>
+        <div className="lp-rule" style={{ height: `${Math.min(splashEased * 1.8, 1) * 52}%` }} />
+        <nav className="lp-nav" aria-label="Main navigation">
+          {LANDING_NAV.map((item, i) => {
+            const props = { className: 'lp-nav-link', style: { opacity: hovered === null || hovered === i ? 1 : 0.09 }, onMouseEnter: () => setHovered(i), onFocus: () => setHovered(i), onBlur: () => setHovered(null), tabIndex: menuLive ? 0 : -1 };
+            return item.to ? <Link key={item.label} to={item.to} {...props}>{item.label}</Link> : <a key={item.label} href={item.href} {...props}>{item.label}</a>;
+          })}
+        </nav>
+        <div className="lp-side-label">Creative Suppliers — Global Talent Agency</div>
+        <div className="lp-bottom"><img src="/cs-logo.png" alt="Creative Suppliers" /><span>©{new Date().getFullYear()}</span></div>
+      </div>
+    </div>
+  </div>;
 }
 
+function App() {
+  const location = useLocation();
+  const onLanding = location.pathname === '/';
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (location.pathname === '/') document.title = 'Creative Suppliers';
+    else if (location.pathname === '/work') document.title = 'Creative Suppliers | Selected Work';
+  }, [location.pathname]);
+  return <>{!onLanding && <Header />}<Routes><Route path="/" element={<LandingPage />} /><Route path="/work" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/work" replace />} /><Route path="/media" element={<Navigate to="/work" replace />} /><Route path="/software" element={<Navigate to="/work" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>{!onLanding && <Footer />}</>;
+}
 export default App;
