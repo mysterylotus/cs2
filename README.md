@@ -27,3 +27,8 @@ The work index and project detail page layout are inspired by the general editor
 ## Talent roster
 
 The `/talent` page includes sample profile cards to demonstrate the layout. Replace the sample names and image URLs in `src/App.tsx` with approved talent names and images before publishing. The search and category filters work locally.
+
+
+## Reuse directory
+
+The `/reuse` page is a plain list of reuse and exchange organisations with a type filter and search. The list lives in `src/data/reuse.ts`. Copy an object in the `reuseOrgs` array to add one. Details come from public pages, so check them before relying on them.

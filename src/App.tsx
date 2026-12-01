@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { projects, type Project } from './data/projects';
+import { reuseOrgs, reuseTypes } from './data/reuse';
 
 function Header() {
   return <header className="site-header">
@@ -8,6 +9,7 @@ function Header() {
     <nav className="main-nav" aria-label="Main navigation">
       <Link to="/">Work <span className="nav-count">({String(projects.length).padStart(2, '0')})</span></Link>
       <Link to="/talent">Talent</Link>
+      <Link to="/reuse">Reuse</Link>
       <Link to="/about">About</Link>
       <a href="mailto:accounts@creativesuppliers.co">Contact <span className="nav-arrow">↗</span></a>
     </nav>
@@ -201,10 +203,45 @@ function TalentPage() {
   </main>;
 }
 
+function ReusePage() {
+  const [type, setType] = useState('All');
+  const [search, setSearch] = useState('');
+  useEffect(() => {
+    const previous = document.title;
+    document.title = 'Reuse directory | Creative Suppliers';
+    return () => { document.title = previous; };
+  }, []);
+  const visible = reuseOrgs.filter((org) => {
+    const typeMatch = type === 'All' || org.type === type;
+    const searchMatch = `${org.name} ${org.type} ${org.area || ''} ${org.text}`.toLowerCase().includes(search.toLowerCase());
+    return typeMatch && searchMatch;
+  });
+  const addLink = 'mailto:accounts@creativesuppliers.co?subject=Reuse%20directory%3A%20add%20an%20organisation';
+
+  return <main className="talent-page">
+    <section className="talent-intro">
+      <div className="eyebrow"><span className="status-dot" /> Creative Suppliers / Reuse</div>
+      <div className="talent-heading-row reuse-heading"><h1>Reuse<br /><em>directory.</em></h1><p>Places to rehome, donate or find sets, props, costumes and art materials. Free to use, and open to everyone.</p></div>
+      <div className="talent-subnav"><span>UK</span><span>{reuseOrgs.length} organisations</span><a href={addLink}>Add an organisation ↗</a></div>
+    </section>
+    <section className="talent-roster" aria-label="Reuse directory">
+      <div className="talent-toolbar"><div className="talent-filters" aria-label="Filter by type">{['All', ...reuseTypes].map((item) => <button key={item} className={type === item ? 'talent-filter active' : 'talent-filter'} onClick={() => setType(item)}>{item}</button>)}</div><label className="talent-search"><span>Search</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, place or material" aria-label="Search the directory" /></label></div>
+      <div className="talent-results-line"><span>Directory / {String(visible.length).padStart(2, '0')}</span><span>Grouped by type</span></div>
+      {visible.length ? <ul className="reuse-list">{visible.map((org) => <li className="reuse-item" key={org.name}>
+        <div><h2 className="reuse-name">{org.name}</h2>{org.area && <span className="reuse-area">{org.area}</span>}</div>
+        <p className="reuse-text">{org.text}</p>
+        <div className="reuse-side"><span className="reuse-type">{org.type}</span>{org.url && <a className="reuse-link" href={org.url} target="_blank" rel="noreferrer">Visit ↗</a>}</div>
+      </li>)}</ul> : <p className="talent-empty">Nothing matches your search. Try another word or type.</p>}
+      <p className="talent-note">Details come from public pages and may be out of date. Always check with the organisation before you send anything.</p>
+    </section>
+    <section className="talent-cta"><div><span className="eyebrow">Know one we have missed?</span><h2>Add it<br /><em>to the list.</em></h2></div><a href={addLink}>Tell us <span>↗</span></a></section>
+  </main>;
+}
+
 function App() {
   const location = useLocation();
   useEffect(() => { window.scrollTo(0, 0); if (location.pathname === '/') document.title = 'Creative Suppliers | Selected Work'; }, [location.pathname]);
-  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
+  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/reuse" element={<ReusePage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
 }
 
 export default App;

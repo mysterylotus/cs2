@@ -69,3 +69,17 @@
   .work-section-sticky .work-toolbar{padding-bottom:12px}
   .work-section-sticky .project-carousel .project-card{flex-basis:88vw;width:88vw}
 }
+
+
+/* Reuse directory: plain list, no images */
+.reuse-heading{padding:28px 0 24px}.reuse-heading h1{font-size:clamp(48px,7vw,96px)}
+.reuse-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.reuse-item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,.8fr);gap:8px 28px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.reuse-name{margin:0 0 6px;font-size:clamp(17px,1.8vw,22px);font-weight:500;letter-spacing:-.045em}
+.reuse-area{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--ink)}
+.reuse-text{margin:0;max-width:560px;font-size:14px;line-height:1.55;color:var(--muted)}
+.reuse-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
+.reuse-type{font-family:var(--mono);font-size:9px;text-transform:uppercase;color:var(--muted)}
+.reuse-link{font-family:var(--mono);font-size:10px;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.reuse-link:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:700px){.reuse-item{grid-template-columns:1fr;gap:10px;padding:18px 0}.reuse-side{flex-direction:row;justify-content:space-between;align-items:center;text-align:left}}
