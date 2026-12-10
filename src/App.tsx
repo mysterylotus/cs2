@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { projects, type Project } from './data/projects';
+import { MysteryLotusPage, MysteryLotusAnimationPage } from './MysteryLotus';
+import './mystery-lotus.css';
 
 function Header() {
   return <header className="site-header">
@@ -204,7 +206,7 @@ function TalentPage() {
 function App() {
   const location = useLocation();
   useEffect(() => { window.scrollTo(0, 0); if (location.pathname === '/') document.title = 'Creative Suppliers | Selected Work'; }, [location.pathname]);
-  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
+  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/mystery-lotus" element={<MysteryLotusPage />} /><Route path="/mystery-lotus/animation" element={<MysteryLotusAnimationPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
 }
 
 export default App;
