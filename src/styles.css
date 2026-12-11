@@ -69,3 +69,8 @@
   .work-section-sticky .work-toolbar{padding-bottom:12px}
   .work-section-sticky .project-carousel .project-card{flex-basis:88vw;width:88vw}
 }
+
+.fork-link{display:inline-flex;align-items:center;gap:14px;margin-top:36px;border:1px solid var(--ink);border-radius:40px;padding:13px 22px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.07em;transition:background .2s,color .2s}
+.fork-link span{color:var(--red);transition:transform .2s}
+.fork-link:hover{background:var(--ink);color:var(--paper)}
+.fork-link:hover span{color:var(--paper);transform:translateX(4px)}

@@ -95,6 +95,7 @@ function WorkPage() {
       <div className="eyebrow"><span className="status-dot" /> Independent thinking. Connected delivery. <span className="intro-year">London / Worldwide</span></div>
       <h1>Supporting<br /><em>creatives.</em></h1>
       <div className="intro-bottom"><p>Supplying businesses with creative direction, strategy and AV solutions, from brief to delivery.</p><span className="scroll-note">Creative thinking / Technical possibility<br />Scroll down to explore ↓</span></div>
+      <a className="fork-link" href="/the-fork/">Discover The Fork, our youth programme <span aria-hidden="true">→</span></a>
     </section>
     <section className="work-section-scroll" ref={scrollSectionRef} aria-label="Selected projects">
       <div className="work-section-sticky">
