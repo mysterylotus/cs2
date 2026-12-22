@@ -18,6 +18,7 @@ const yt = (id: string) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
 // Add a new project by copying an object and changing its details.
 // Use an image URL or add an image to public/images and use /images/your-file.jpg.
 // For video projects, youtubeId enables the player on the project detail page only.
+// Only projects marked featured are shown on the site. The rest stay here, unlisted.
 // Roles and dates follow the credits sheet. Leave role out if it is not confirmed.
 export const projects: Project[] = [
   {
@@ -98,7 +99,7 @@ export const projects: Project[] = [
   {
     slug: 'live-events', title: 'Live events', category: 'Live experience', client: 'Festivals, galas and live activations',
     summary: 'On the ground production support for live events, from festivals to technical delivery.', role: 'Production and AV support',
-    image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=85', featured: true
+    image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1400&q=85'
   },
   {
     slug: 'talent', title: 'Talent', category: 'Talent and performance', client: 'Representation',
@@ -107,3 +108,5 @@ export const projects: Project[] = [
     externalUrl: 'mailto:accounts@creativesuppliers.co?subject=Talent%20booking'
   }
 ];
+
+export const selectedProjects = projects.filter((project) => project.featured);

@@ -1,37 +1,23 @@
-# Creative Suppliers Worksite
+# Creative Suppliers website
 
-This is a fresh React and Vite version of the Creative Suppliers site. The homepage is the work index, and the Talent page at `/talent` has a searchable roster layout with category filters. Every project card opens an individual case study route such as `/work/bia-london`, `/work/harold-fry` or `/work/outernet-london`.
+The source for creativesuppliers.co: a React and Vite site, plus The Fork's static pages in `public/the-fork/`. It runs on Cloudflare Workers. Pushing to `main` deploys the live site.
 
-## Run locally
+If you are a coding agent, start with [AGENTS.md](AGENTS.md).
 
-1. Open this folder in VS Code.
-2. In Terminal, run `npm.cmd install`.
-3. Run `npm.cmd run dev`.
-4. Open the local address Vite prints in the terminal.
+## Run it
 
-## Build for Cloudflare Pages
+1. `npm install`
+2. `npm run dev`, then open the address it prints.
 
-Run `npm.cmd run build`. Upload the generated `dist` folder contents to Cloudflare Pages, or connect the repository with a build command of `npm run build` and output directory `dist`.
+`npm run build` checks the types and writes the site to `dist`.
 
-## Add a project
+## Change the content
 
-Open `src/data/projects.ts` and add another object to the `projects` array. Give it a unique `slug`, title, category, summary and image. Use `youtubeId` if the full video should be embedded on that project's detail page. The homepage uses image thumbnails only, so it does not send visitors to YouTube when they click a project card. They go to the internal case study page instead.
+- **Home page offer:** the `OFFER` block at the top of `src/Landing.tsx`.
+- **Current projects:** the `CURRENT` list in `src/Media.tsx`.
+- **Past credits:** `src/data/projects.ts`. Only entries with `featured: true` are shown.
+- **Journal:** copy a post in `src/data/posts.ts` and change the words. The newest date shows first.
+- **Talent:** `talentProfiles` in `src/App.tsx`. The roster stays hidden while it is empty.
+- **The Fork:** the HTML pages in `public/the-fork/`.
 
-Use an image URL or add a file to `public/images` and reference it as `/images/filename.jpg`.
-
-## Notes
-
-The work index and project detail page layout are inspired by the general editorial portfolio pattern in the references supplied by the user. This is an original implementation, not a copy of either reference site. Some images and video thumbnails are loaded from third-party URLs, so they require an internet connection and may be subject to third-party availability or rights.
-
-
-## Talent roster
-
-The `/talent` page includes sample profile cards to demonstrate the layout. Replace the sample names and image URLs in `src/App.tsx` with approved talent names and images before publishing. The search and category filters work locally.
-
-## Landing page artwork
-
-The homepage tiles pick up these files if they exist in `public/landing/` (any that are missing are skipped and the tile keeps its project still):
-
-- `logo-loop.mp4` or `logo-loop.webm` — animated logo, plays muted on loop in the top-left tile
-- `nightjar.svg` or `nightjar.png` — transparent artwork, leaps out of the top-middle tile on scroll
-- `owl.svg` or `owl.png` — transparent artwork, leaps out of the bottom-left tile on scroll
+Only publish names and photos with the person's written consent, and a parent's for anyone under 18.
