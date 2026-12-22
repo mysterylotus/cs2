@@ -133,6 +133,7 @@ function WorkPage() {
       <div className="eyebrow"><span className="status-dot" /> Independent thinking. Connected delivery. <span className="intro-year">London / Worldwide</span></div>
       <h1>Supporting<br /><em>creatives.</em></h1>
       <div className="intro-bottom"><p>Supplying businesses with creative direction, strategy and AV solutions, from brief to delivery.</p><span className="scroll-note">Creative thinking / Technical possibility<br />Scroll down to explore ↓</span></div>
+      <a className="fork-link" href="/the-fork/">Discover The Fork, our youth programme <span aria-hidden="true">→</span></a>
     </section>
     <section className={native ? 'work-section-scroll native' : 'work-section-scroll'} ref={scrollSectionRef} aria-label="Selected projects">
       <div className="work-section-sticky">
@@ -202,16 +203,8 @@ function AboutPage() {
 
 type TalentProfile = { name: string; category: string; location: string; image: string; note: string };
 
-const talentProfiles: TalentProfile[] = [
-  { name: 'Featured Talent 01', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85', note: 'Editorial / Beauty' },
-  { name: 'Featured Talent 02', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85', note: 'Fashion / Commercial' },
-  { name: 'Featured Talent 03', category: 'Performers', location: 'London', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85', note: 'On camera / Screen' },
-  { name: 'Featured Talent 04', category: 'Crew', location: 'London', image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85', note: 'Lifestyle / Social' },
-  { name: 'Featured Talent 05', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85', note: 'Fashion / Editorial' },
-  { name: 'Featured Talent 06', category: 'Presenters', location: 'London', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85', note: 'Presenter / Host' },
-  { name: 'Featured Talent 07', category: 'Performers', location: 'London', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85&sat=-20', note: 'Performance / Music' },
-  { name: 'Featured Talent 08', category: 'Crew', location: 'London', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85&sat=-20', note: 'Campaigns / Digital' },
-];
+// Add represented talent here. The roster section stays hidden until there is at least one profile.
+const talentProfiles: TalentProfile[] = [];
 
 function TalentPage() {
   const [category, setCategory] = useState('All talent');
@@ -229,12 +222,11 @@ function TalentPage() {
       <div className="talent-heading-row"><h1>People<br /><em>with presence.</em></h1><p>A considered roster of talent for fashion, film, campaigns and culture. Find the right face, voice or personality for your next project.</p></div>
       <div className="talent-subnav"><span>London / Worldwide</span><span>Representation and booking</span><a href="mailto:accounts@creativesuppliers.co?subject=Talent%20booking%20enquiry">Enquire about talent ↗</a></div>
     </section>
-    <section className="talent-roster" aria-label="Talent roster">
+    {talentProfiles.length > 0 && <section className="talent-roster" aria-label="Talent roster">
       <div className="talent-toolbar"><div className="talent-filters" aria-label="Filter talent">{categories.map((item) => <button key={item} className={category === item ? 'talent-filter active' : 'talent-filter'} onClick={() => setCategory(item)}>{item}</button>)}</div><label className="talent-search"><span>Search roster</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name or category" aria-label="Search talent by name or category" /></label></div>
       <div className="talent-results-line"><span>Talent / {String(visible.length).padStart(2, '0')}</span><span>Selected profiles</span></div>
       {visible.length ? <div className="talent-grid">{visible.map((profile, index) => <Reveal as="article" className="talent-card" key={profile.name} delay={(index % 4) * 70}><a className="talent-image" href={`mailto:accounts@creativesuppliers.co?subject=${encodeURIComponent(`Enquiry about ${profile.name}`)}`} aria-label={`Enquire about ${profile.name}`}><img src={profile.image} alt="Talent portfolio placeholder" loading={index < 4 ? 'eager' : 'lazy'} /><span className="talent-card-arrow">↗</span></a><div className="talent-card-caption"><div><h2>{profile.name}</h2><p>{profile.note}</p></div><span>{profile.category}</span></div><div className="talent-card-meta"><span>{profile.location}</span><a href={`mailto:accounts@creativesuppliers.co?subject=${encodeURIComponent(`Enquiry about ${profile.name}`)}`}>Profile / Enquire ↗</a></div></Reveal>)}</div> : <p className="talent-empty">No profiles match your search. Try another name or category.</p>}
-      <p className="talent-note">Portfolio preview. Replace the sample profile names and images with your represented talent before publishing.</p>
-    </section>
+    </section>}
     <Reveal as="section" className="talent-cta"><div><span className="eyebrow">Casting or booking</span><h2>Looking for<br /><em>the right fit?</em></h2></div><a href="mailto:accounts@creativesuppliers.co?subject=Talent%20booking%20enquiry">Talk to our team <span>↗</span></a></Reveal>
   </main>;
 }
@@ -438,6 +430,7 @@ function LandingPaper() {
       <div className="eyebrow"><span className="status-dot" /> Independent thinking. Connected delivery. <span className="intro-year">London / Worldwide</span></div>
       <h1>Supporting<br /><em>creatives.</em></h1>
       <div className="intro-bottom"><p>Supplying businesses with creative direction, strategy and AV solutions, from brief to delivery.</p><span className="scroll-note">Creative thinking / Technical possibility</span></div>
+      <a className="fork-link" href="/the-fork/">Discover The Fork, our youth programme <span aria-hidden="true">→</span></a>
     </section>
     <section className="about-page lp-about">
       <div className="eyebrow">What we do</div>
