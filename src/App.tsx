@@ -51,7 +51,7 @@ function Footer() {
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return <Link to={`/work/${project.slug}`} className={`project-card ${index % 5 === 1 ? 'card-tall' : ''}`}>
     <div className="card-image-wrap">
-      <img src={project.image} alt={project.client || project.title} loading={index < 4 ? 'eager' : 'lazy'} onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=85'; }} />
+      <img src={project.image} alt={project.client || project.title} loading={index < 4 ? 'eager' : 'lazy'} onLoad={(e) => { /* YouTube serves a 120px grey placeholder when a video has been removed */ if (e.currentTarget.naturalWidth <= 120) e.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=85'; }} onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=85'; }} />
       <span className="card-index">{String(index + 1).padStart(2, '0')}</span>
       <span className="card-open" aria-hidden="true">↗</span>
     </div>
@@ -258,9 +258,9 @@ type LandingCell = { slug: string; col: string; row: string; exitX: number; exit
 const LANDING_CELLS: LandingCell[] = [
   { slug: 'kelvyn-colt-problem', col: '1 / 3', row: '1', exitX: -115, exitY: -28, role: 'logo' },
   { slug: 'headie-one-2-chains', col: '3', row: '1', exitX: 8, exitY: -115, role: 'nightjar' },
-  { slug: 'harold-fry', col: '4', row: '1 / 3', exitX: 115, exitY: -12 },
+  { slug: 'coppafeel-prettybird', col: '4', row: '1 / 3', exitX: 115, exitY: -12 },
   { slug: 'odunsi-half-a-tab', col: '1', row: '2', exitX: -115, exitY: 90, role: 'owl' },
-  { slug: 'kate-moss-coach', col: '2 / 4', row: '2', exitX: 6, exitY: 115 },
+  { slug: 'bia-london', col: '2 / 4', row: '2', exitX: 6, exitY: 115 },
 ];
 
 // Where each bird ends up as the page scrolls (fraction of viewport width) and how it banks.
@@ -450,6 +450,8 @@ function App() {
     window.scrollTo(0, 0);
     if (location.pathname === '/') document.title = 'Creative Suppliers';
     else if (location.pathname === '/work') document.title = 'Creative Suppliers | Selected Work';
+    else if (location.pathname === '/talent') document.title = 'Creative Suppliers | Talent';
+    else if (location.pathname === '/about') document.title = 'Creative Suppliers | About';
   }, [location.pathname]);
   return <>{!onLanding && <Header />}<Routes><Route path="/" element={<LandingPage />} /><Route path="/work" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/work" replace />} /><Route path="/media" element={<Navigate to="/work" replace />} /><Route path="/software" element={<Navigate to="/work" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>{!onLanding && <Footer />}</>;
 }
