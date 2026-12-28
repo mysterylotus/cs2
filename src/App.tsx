@@ -8,6 +8,7 @@ function Header() {
     <nav className="main-nav" aria-label="Main navigation">
       <Link to="/">Work <span className="nav-count">({String(projects.length).padStart(2, '0')})</span></Link>
       <Link to="/talent">Talent</Link>
+      <Link to="/impact">Impact</Link>
       <Link to="/about">About</Link>
       <a href="mailto:accounts@creativesuppliers.co">Contact <span className="nav-arrow">↗</span></a>
     </nav>
@@ -162,15 +163,15 @@ function AboutPage() {
   return <main className="about-page"><div className="eyebrow">About Creative Suppliers</div><h1>Good work starts<br />with <em>good people.</em></h1><div className="about-body"><p>Creative Suppliers is an independent production and creative support company working across film, television, music, branded content, talent and live experiences.</p><p>We connect ideas with the right people and practical production expertise, helping ambitious work move from first conversation to final delivery.</p><a className="text-link" href="mailto:accounts@creativesuppliers.co">Tell us what you are working on <span>↗</span></a></div><div className="about-services"><div><span>01</span><h2>Production</h2><p>Film, television, music video and commercial production support.</p></div><div><span>02</span><h2>Talent</h2><p>Model and performer representation, casting and creative collaboration.</p></div><div><span>03</span><h2>Live and media</h2><p>Live events, audiovisual experiences and moving image.</p></div></div></main>;
 }
 
-type TalentProfile = { name: string; category: string; location: string; image: string; note: string };
+type TalentProfile = { name: string; category: string; location: string; image: string; note: string; star?: boolean };
 
 const talentProfiles: TalentProfile[] = [
-  { name: 'Featured Talent 01', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85', note: 'Editorial / Beauty' },
-  { name: 'Featured Talent 02', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85', note: 'Fashion / Commercial' },
-  { name: 'Featured Talent 03', category: 'Performers', location: 'London', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85', note: 'On camera / Screen' },
+  { name: 'Featured Talent 01', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85', note: 'Editorial / Beauty', star: true },
+  { name: 'Featured Talent 02', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85', note: 'Fashion / Commercial', star: true },
+  { name: 'Featured Talent 03', category: 'Performers', location: 'London', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85', note: 'On camera / Screen', star: true },
   { name: 'Featured Talent 04', category: 'Crew', location: 'London', image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85', note: 'Lifestyle / Social' },
-  { name: 'Featured Talent 05', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85', note: 'Fashion / Editorial' },
-  { name: 'Featured Talent 06', category: 'Presenters', location: 'London', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85', note: 'Presenter / Host' },
+  { name: 'Featured Talent 05', category: 'Models', location: 'London', image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85', note: 'Fashion / Editorial', star: true },
+  { name: 'Featured Talent 06', category: 'Presenters', location: 'London', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85', note: 'Presenter / Host', star: true },
   { name: 'Featured Talent 07', category: 'Performers', location: 'London', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85&sat=-20', note: 'Performance / Music' },
   { name: 'Featured Talent 08', category: 'Crew', location: 'London', image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85&sat=-20', note: 'Campaigns / Digital' },
 ];
@@ -201,10 +202,97 @@ function TalentPage() {
   </main>;
 }
 
+const impactStars = talentProfiles.filter((profile) => profile.star);
+
+function ImpactPage() {
+  const starCount = String(impactStars.length).padStart(2, '0');
+  return <main className="impact-page">
+    <section className="talent-intro">
+      <div className="eyebrow"><span className="status-dot" /> Creative Suppliers / Impact</div>
+      <div className="talent-heading-row">
+        <h1>People make<br /><em>the impact.</em></h1>
+        <p>A first look at the stars behind the work: the faces, voices and presence shaping Creative Suppliers. Real stories and photography to follow.</p>
+      </div>
+      <div className="talent-subnav">
+        <span>The stars / {starCount}</span>
+        <span>Placeholder profiles</span>
+        <Link to="/talent">Full roster ↗</Link>
+      </div>
+    </section>
+    <section className="impact-stars" aria-label="Featured stars">
+      <div className="talent-toolbar impact-toolbar">
+        <span className="section-label">Star profiles / {starCount}</span>
+        <span className="impact-toolbar-note">Temporary images / Placeholder profiles</span>
+      </div>
+      <div className="star-grid">
+        {impactStars.map((profile, index) => {
+          const enquiry = `mailto:accounts@creativesuppliers.co?subject=${encodeURIComponent(`Enquiry about ${profile.name}`)}`;
+          return <article className={index === 0 ? 'star-card star-card-feature' : 'star-card'} key={profile.name}>
+            <a className="star-image" href={enquiry} aria-label={`Enquire about ${profile.name}`}>
+              <img src={profile.image} alt={`${profile.name} placeholder portrait`} loading={index === 0 ? 'eager' : 'lazy'} />
+              <span className="star-index">{String(index + 1).padStart(2, '0')}</span>
+              {index === 0 && <span className="star-badge">Featured</span>}
+              <span className="star-open" aria-hidden="true">↗</span>
+            </a>
+            <div className="star-caption">
+              <div><h2>{profile.name}</h2><p>{profile.note}</p></div>
+              <span>{profile.category}</span>
+            </div>
+            <div className="star-meta">
+              <span>{profile.location} · Agency / manager TBC</span>
+              <a href={enquiry}>Enquire ↗</a>
+            </div>
+          </article>;
+        })}
+      </div>
+      <p className="talent-note">First-pass placeholders. Replace the sample names, images, credits and stories with approved talent content before publishing.</p>
+    </section>
+    <section className="talent-cta impact-cta">
+      <div><span className="eyebrow">The full roster</span><h2>More faces.<br /><em>Same presence.</em></h2></div>
+      <Link to="/talent">Browse talent <span>↗</span></Link>
+    </section>
+  </main>;
+}
+
+const staticPageTitles: Record<string, string> = {
+  '/': 'Creative Suppliers | Selected Work',
+  '/talent': 'Talent | Creative Suppliers',
+  '/impact': 'Impact | Creative Suppliers',
+  '/about': 'About | Creative Suppliers',
+};
+
 function App() {
   const location = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); if (location.pathname === '/') document.title = 'Creative Suppliers | Selected Work'; }, [location.pathname]);
-  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
+  const isModelsPage = location.pathname === '/talent' || location.pathname === '/impact' || location.pathname.startsWith('/models');
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const title = staticPageTitles[location.pathname];
+    if (title) document.title = title;
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle('theme-blue-body', isModelsPage);
+    const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.content = isModelsPage ? '#e8eff9' : '#e7e5df';
+  }, [isModelsPage]);
+
+  return <div className={isModelsPage ? 'site-shell theme-blue' : 'site-shell'}>
+    <Header />
+    <Routes>
+      <Route path="/" element={<WorkPage />} />
+      <Route path="/work/:slug" element={<ProjectPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/talent" element={<TalentPage />} />
+      <Route path="/impact" element={<ImpactPage />} />
+      <Route path="/founder" element={<Navigate to="/about" replace />} />
+      <Route path="/portfolio" element={<Navigate to="/" replace />} />
+      <Route path="/media" element={<Navigate to="/" replace />} />
+      <Route path="/software" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+    <Footer />
+  </div>;
 }
 
 export default App;

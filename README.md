@@ -1,6 +1,10 @@
 # Creative Suppliers Worksite
 
-This is a fresh React and Vite version of the Creative Suppliers site. The homepage is the work index, and the Talent page at `/talent` has a searchable roster layout with category filters. Every project card opens an individual case study route such as `/work/bia-london`, `/work/harold-fry` or `/work/outernet-london`.
+This is a fresh React and Vite version of the Creative Suppliers site. The homepage is the work index, the Talent page at `/talent` has a searchable roster layout with category filters, and the Impact page at `/impact` is a placeholder showcase for featured stars. Every project card opens an individual case study route such as `/work/bia-london`, `/work/harold-fry` or `/work/outernet-london`.
+
+## Test layer
+
+`cs2` is the test layer for `creativesuppliers.co`, not the live production site. Use it to trial layouts and content before anything moves across. The Impact and Talent pages are a first pass with placeholder profiles; do not treat their sample names, images or credits as approved talent.
 
 ## Run locally
 
@@ -24,6 +28,8 @@ Use an image URL or add a file to `public/images` and reference it as `/images/f
 The work index and project detail page layout are inspired by the general editorial portfolio pattern in the references supplied by the user. This is an original implementation, not a copy of either reference site. Some images and video thumbnails are loaded from third-party URLs, so they require an internet connection and may be subject to third-party availability or rights.
 
 
-## Talent roster
+## Talent roster and Impact stars
 
-The `/talent` page includes sample profile cards to demonstrate the layout. Replace the sample names and image URLs in `src/App.tsx` with approved talent names and images before publishing. The search and category filters work locally.
+The `/talent` page includes sample profile cards to demonstrate the layout. The `/impact` page features five of those profiles as placeholder stars, marked with `star: true`. Replace the sample names, image URLs, agency credits and copy in `src/App.tsx` with approved talent content before publishing. The search and category filters work locally.
+
+Both `/talent` and `/impact` use the blue `.theme-blue` palette; other pages keep the default paper and ink styling.
