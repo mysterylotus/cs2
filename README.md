@@ -1,6 +1,6 @@
 # Creative Suppliers Worksite
 
-This is a fresh React and Vite version of the Creative Suppliers site. The homepage is the work index, and the Talent page at `/talent` has a searchable roster layout with category filters. Every project card opens an individual case study route such as `/work/bia-london`, `/work/harold-fry` or `/work/outernet-london`.
+This is a fresh React and Vite version of the Creative Suppliers site. The homepage is the work index, the Talent page at `/talent` has a searchable roster layout with category filters, and CS Publishing is presented at `/publishing`. Every project card opens an individual case study route such as `/work/bia-london`, `/work/harold-fry` or `/work/outernet-london`.
 
 ## Run locally
 
