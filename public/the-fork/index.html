@@ -247,7 +247,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="game-layout">
    <div class="game-intro">
     <p class="qkicker" data-in>Take the “easy money” offer.</p>
-    <h1 id="game-title">Which penalty <br>do you get?</h1>
+    <h1 id="game-title">What could <br>it cost you?</h1>
     <p class="sub" id="game-hint" data-in>Pick the one you think happens. Tap an answer to see the catch.</p>
    </div>
    <div class="frame" id="frame">
@@ -257,14 +257,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    <div class="game" id="penalty-game">
      <div class="answers" role="group" aria-labelledby="game-title" aria-describedby="game-hint">
       <button class="chip answer" type="button" aria-pressed="false"><span class="answer-label">Bank account closed</span><span class="answer-mark" aria-hidden="true">✓</span></button>
-      <button class="chip answer" type="button" aria-pressed="false"><span class="answer-label">Fraud marker for 6 years</span><span class="answer-mark" aria-hidden="true">✓</span></button>
+      <button class="chip answer" type="button" aria-pressed="false"><span class="answer-label">Fraud marker for up to 6 years</span><span class="answer-mark" aria-hidden="true">✓</span></button>
       <button class="chip answer" type="button" aria-pressed="false"><span class="answer-label">A criminal record</span><span class="answer-mark" aria-hidden="true">✓</span></button>
       <button class="chip answer" type="button" aria-pressed="false"><span class="answer-label">Up to 14 years in prison</span><span class="answer-mark" aria-hidden="true">✓</span></button>
      </div>
      <div class="reveal" id="penalty-reveal" hidden>
       <span class="reveal-tag">Trick question</span>
-      <h2>All of them.</h2>
-      <p>You don’t choose which penalty you get — all of them are the risk, and you could face all of them: bank account closed, a fraud marker for 6 years, a criminal record, and up to 14 years in prison.</p>
+      <h2>Your future.</h2>
+      <p>You’re risking all four, whichever one you picked.</p>
       <p class="reveal-pick">You picked <strong id="picked-answer"></strong>. The offer doesn’t let you pick just one.</p>
      </div>
      <p class="sr-only" id="game-status" role="status" aria-live="polite"></p>
@@ -476,7 +476,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         reveal.hidden=false;
         another.hidden=false;
         hero.setAttribute("data-revealed","true");
-        status.textContent="Trick question. You picked "+label+". You don’t choose which penalty you get — all of them are the risk, and you could face all of them: bank account closed, a fraud marker for 6 years, a criminal record, and up to 14 years in prison. There is another way. See how.";
+        status.textContent="Trick question. You picked "+label+". What could it cost you? Your future. You’re risking all four, whichever one you picked. There is another way. See how.";
         if(wasHidden&&another.scrollIntoView){
           requestAnimationFrame(function(){
             var r=another.getBoundingClientRect();
