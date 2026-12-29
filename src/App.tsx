@@ -1,33 +1,12 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { projects, type Project } from './data/projects';
+import { MysteryLotusPage } from './MysteryLotus';
+import { Reveal, prefersReducedMotion } from './Reveal';
 
 // Horizontal pixels the work carousel moves for every vertical pixel scrolled.
 // Higher means a shorter scroll through the projects.
 const SCROLL_SPEED = 2.5;
-
-const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-type RevealProps = { as?: 'div' | 'section' | 'article'; className?: string; delay?: number; children: ReactNode };
-
-// Fades and lifts its content into place the first time it scrolls into view.
-// Shows straight away for visitors who prefer reduced motion.
-function Reveal({ as = 'div', className = '', delay = 0, children }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(prefersReducedMotion);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || shown) return;
-    if (!('IntersectionObserver' in window)) { setShown(true); return; }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setShown(true); observer.disconnect(); }
-    }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [shown]);
-  const Tag = as as 'div';
-  return <Tag ref={ref} className={`${className} reveal${shown ? ' revealed' : ''}`.trim()} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>{children}</Tag>;
-}
 
 function Header() {
   return <header className="site-header">
@@ -35,6 +14,7 @@ function Header() {
     <nav className="main-nav" aria-label="Main navigation">
       <Link to="/work">Work <span className="nav-count">({String(projects.length).padStart(2, '0')})</span></Link>
       <Link to="/talent">Talent</Link>
+      <Link to="/mystery-lotus">Mystery Lotus</Link>
       <Link to="/about">About</Link>
       <a href="mailto:accounts@creativesuppliers.co">Contact <span className="nav-arrow">↗</span></a>
     </nav>
@@ -238,6 +218,7 @@ const LANDING_NAV: LandingLink[] = [
   { label: 'For Talent', to: '/talent' },
   { label: 'For Brands', to: '/work' },
   { label: 'For Enterprise', href: `${MAIL}?subject=Enterprise%20enquiry` },
+  { label: 'Mystery Lotus', to: '/mystery-lotus' },
   { label: 'About', to: '/about' },
   { label: 'Careers', href: `${MAIL}?subject=Careers` },
   { label: 'Contact', href: MAIL },
@@ -431,6 +412,7 @@ function LandingPaper() {
       <h1>Supporting<br /><em>creatives.</em></h1>
       <div className="intro-bottom"><p>Supplying businesses with creative direction, strategy and AV solutions, from brief to delivery.</p><span className="scroll-note">Creative thinking / Technical possibility</span></div>
       <a className="fork-link" href="/the-fork/">Discover The Fork, our youth programme <span aria-hidden="true">→</span></a>
+      <Link className="fork-link" to="/mystery-lotus">Explore Mystery Lotus: clothing, incense, stillness and sound <span aria-hidden="true">→</span></Link>
     </section>
     <section className="about-page lp-about">
       <div className="eyebrow">What we do</div>
@@ -447,12 +429,14 @@ function App() {
   const location = useLocation();
   const onLanding = location.pathname === '/';
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
     if (location.pathname === '/') document.title = 'Creative Suppliers';
     else if (location.pathname === '/work') document.title = 'Creative Suppliers | Selected Work';
     else if (location.pathname === '/talent') document.title = 'Creative Suppliers | Talent';
     else if (location.pathname === '/about') document.title = 'Creative Suppliers | About';
+    else if (location.pathname === '/mystery-lotus') document.title = 'Mystery Lotus | Creative Suppliers';
   }, [location.pathname]);
-  return <>{!onLanding && <Header />}<Routes><Route path="/" element={<LandingPage />} /><Route path="/work" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/work" replace />} /><Route path="/media" element={<Navigate to="/work" replace />} /><Route path="/software" element={<Navigate to="/work" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>{!onLanding && <Footer />}</>;
+  return <>{!onLanding && <Header />}<Routes><Route path="/" element={<LandingPage />} /><Route path="/work" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/mystery-lotus" element={<MysteryLotusPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/work" replace />} /><Route path="/media" element={<Navigate to="/work" replace />} /><Route path="/software" element={<Navigate to="/work" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>{!onLanding && <Footer />}</>;
 }
 export default App;

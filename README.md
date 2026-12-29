@@ -35,3 +35,13 @@ The homepage tiles pick up these files if they exist in `public/landing/` (any t
 - `logo-loop.mp4` or `logo-loop.webm` — animated logo, plays muted on loop in the top-left tile
 - `nightjar.svg` or `nightjar.png` — transparent artwork, leaps out of the top-middle tile on scroll
 - `owl.svg` or `owl.png` — transparent artwork, leaps out of the bottom-left tile on scroll
+
+## Mystery Lotus page
+
+`/mystery-lotus` holds clothing, incense, two meditation tools and music. Everything you will want to change is in `src/data/shop.ts`:
+
+- **Clothing:** add an item with a photo, price and Stripe Payment Link. Until it has all three, and `seller` has an address, delivery and returns text, the item shows "Coming soon" and cannot be bought.
+- **Incense:** links to Lotus Zen Incense, who sell and deliver it. Recheck prices and update `incenseCheckedOn`.
+- **Music:** add tracks using the address from the provider's own embed code (YouTube, Spotify, SoundCloud or Bandcamp). Nothing loads or plays until a visitor opens it.
+
+Run `npm test` after editing.
