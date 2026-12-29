@@ -40,8 +40,10 @@ export const incense: Incense[] = [
 
 // ---------- Listen ----------
 // Use the address inside the provider's own "Embed" code, for music you own or have the right to share.
-export type Track = { title: string; artist: string; embedUrl: string };
-export const tracks: Track[] = [];
+export type Track = { title: string; detail: string; embedUrl: string };
+export const tracks: Track[] = [
+  { title: 'Àkàndá', detail: 'Featured artist, on Spotify', embedUrl: 'https://open.spotify.com/embed/artist/4aMb4fjoa5B2oy9qC1Y4kj' },
+];
 
 // ---------- Rules ----------
 const urlOf = (value?: string) => { try { return value ? new URL(value) : null; } catch { return null; } };

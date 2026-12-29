@@ -124,9 +124,9 @@ function TrackCard({ track }: { track: Track }) {
   const src = playerUrl(track);
   if (!src) return null;
   return <article className="ml-track">
-    <div className="ml-item-head"><div><h3>{track.title}</h3><p>{track.artist}</p></div>
+    <div className="ml-item-head"><div><h3>{track.title}</h3><p>{track.detail}</p></div>
       <button type="button" className="ml-button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : 'Open'} player<span className="ml-sr"> for {track.title}</span></button></div>
-    {open && <iframe src={src} title={`${track.title} by ${track.artist}`} allow="encrypted-media; fullscreen" />}
+    {open && <iframe src={src} title={`${track.title} music player`} allow="encrypted-media; fullscreen" />}
   </article>;
 }
 
@@ -168,7 +168,7 @@ export function MysteryLotusPage() {
     </section>
 
     <section className="ml-section" id="listen">
-      <Reveal className="ml-heading"><span className="section-label">Listen</span><h2>Chill music</h2>{tracks.length > 0 && <p>Open a player when you want one. Nothing plays by itself.</p>}</Reveal>
+      <Reveal className="ml-heading"><span className="section-label">Listen</span><h2>Featured music</h2>{tracks.length > 0 && <p>Open the player when you want it. Nothing plays by itself.</p>}</Reveal>
       {tracks.length > 0 ? tracks.map((track) => <TrackCard key={track.embedUrl} track={track} />) : <Reveal className="ml-empty"><h3>The first tracks are coming soon.</h3></Reveal>}
     </section>
 
