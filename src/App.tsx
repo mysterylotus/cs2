@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { projects, type Project } from './data/projects';
+import PublishingPage from './PublishingPage';
 
 function Header() {
   return <header className="site-header">
@@ -8,6 +9,7 @@ function Header() {
     <nav className="main-nav" aria-label="Main navigation">
       <Link to="/">Work <span className="nav-count">({String(projects.length).padStart(2, '0')})</span></Link>
       <Link to="/talent">Talent</Link>
+      <Link to="/publishing">Publishing</Link>
       <Link to="/about">About</Link>
       <a href="mailto:accounts@creativesuppliers.co">Contact <span className="nav-arrow">↗</span></a>
     </nav>
@@ -203,8 +205,12 @@ function TalentPage() {
 
 function App() {
   const location = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); if (location.pathname === '/') document.title = 'Creative Suppliers | Selected Work'; }, [location.pathname]);
-  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (location.pathname === '/') document.title = 'Creative Suppliers | Selected Work';
+    if (location.pathname === '/publishing') document.title = 'CS Publishing | Young Creators';
+  }, [location.pathname]);
+  return <><Header /><Routes><Route path="/" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/publishing" element={<PublishingPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/" replace />} /><Route path="/media" element={<Navigate to="/" replace />} /><Route path="/software" element={<Navigate to="/" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><Footer /></>;
 }
 
 export default App;
