@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { LotusMark } from './LotusMark';
 import { useEffect, useRef, useState } from 'react';
 import { Reveal } from './Reveal';
 import { canBuy, clothing, formatPrice, incense, incenseCheckedOn, playerUrl, seller, tracks, type ClothingItem, type Track } from './data/shop';
@@ -6,14 +7,6 @@ import { BREATH, breathAt, formatClock, secondsLeft } from './meditation';
 import './mystery-lotus.css';
 
 const MAIL = `mailto:${seller.email}`;
-
-function Lotus() {
-  return <svg className="ml-lotus" viewBox="0 0 200 120" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-    <path d="M100 108C74 84 74 40 100 10c26 30 26 74 0 98Z" />
-    <path d="M100 108C62 100 44 66 52 30c28 8 46 38 48 78ZM100 108c38-8 56-42 48-78-28 8-46 38-48 78Z" />
-    <path d="M100 108C58 114 24 94 12 58c36-4 70 16 88 50ZM100 108c42 6 76-14 88-50-36-4-70 16-88 50Z" />
-  </svg>;
-}
 
 function PairsWith({ slug }: { slug?: string }) {
   const pick = incense.find((item) => item.slug === slug);
@@ -24,7 +17,7 @@ function PairsWith({ slug }: { slug?: string }) {
 function ClothingCard({ item }: { item: ClothingItem }) {
   const buyable = canBuy(item, seller, import.meta.env.DEV);
   return <article className="ml-item">
-    {item.image ? <img className="ml-photo" src={item.image} alt={item.imageAlt || item.name} loading="lazy" /> : <div className="ml-photo ml-photo-empty"><Lotus /></div>}
+    {item.image ? <img className="ml-photo" src={item.image} alt={item.imageAlt || item.name} loading="lazy" /> : <div className="ml-photo ml-photo-empty"><LotusMark /></div>}
     <div className="ml-item-head"><h3>{item.name}</h3>{item.price ? <span>{formatPrice(item.price)}</span> : null}</div>
     <p>{item.description}</p>
     {item.sizes.length > 0 && <p className="ml-meta">Sizes {item.sizes.join(' / ')}</p>}
@@ -134,7 +127,7 @@ export function MysteryLotusPage() {
   return <main className="ml-page">
     <section className="work-intro ml-intro">
       <div className="eyebrow"><span className="status-dot" /> Creative Suppliers / Mystery Lotus</div>
-      <Lotus />
+      <LotusMark />
       <h1>Mystery<br /><em>Lotus.</em></h1>
       <div className="intro-bottom">
         <p>Clothing, incense, and a few quiet things to explore.</p>
