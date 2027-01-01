@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { projects, type Project } from './data/projects';
+import { ResourcesPage } from './Resources';
 
 // Horizontal pixels the work carousel moves for every vertical pixel scrolled.
 // Higher means a shorter scroll through the projects.
@@ -35,6 +36,7 @@ function Header() {
     <nav className="main-nav" aria-label="Main navigation">
       <Link to="/work">Work <span className="nav-count">({String(projects.length).padStart(2, '0')})</span></Link>
       <Link to="/talent">Talent</Link>
+      <Link to="/resources">Resources</Link>
       <Link to="/about">About</Link>
       <a href="mailto:accounts@creativesuppliers.co">Contact <span className="nav-arrow">↗</span></a>
     </nav>
@@ -452,7 +454,8 @@ function App() {
     else if (location.pathname === '/work') document.title = 'Creative Suppliers | Selected Work';
     else if (location.pathname === '/talent') document.title = 'Creative Suppliers | Talent';
     else if (location.pathname === '/about') document.title = 'Creative Suppliers | About';
+    else if (location.pathname === '/resources') document.title = 'Creative Suppliers | Resources';
   }, [location.pathname]);
-  return <>{!onLanding && <Header />}<Routes><Route path="/" element={<LandingPage />} /><Route path="/work" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/work" replace />} /><Route path="/media" element={<Navigate to="/work" replace />} /><Route path="/software" element={<Navigate to="/work" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>{!onLanding && <Footer />}</>;
+  return <>{!onLanding && <Header />}<Routes><Route path="/" element={<LandingPage />} /><Route path="/work" element={<WorkPage />} /><Route path="/work/:slug" element={<ProjectPage />} /><Route path="/about" element={<AboutPage />} /><Route path="/talent" element={<TalentPage />} /><Route path="/resources" element={<ResourcesPage />} /><Route path="/founder" element={<Navigate to="/about" replace />} /><Route path="/portfolio" element={<Navigate to="/work" replace />} /><Route path="/media" element={<Navigate to="/work" replace />} /><Route path="/software" element={<Navigate to="/work" replace />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>{!onLanding && <Footer />}</>;
 }
 export default App;

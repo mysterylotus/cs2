@@ -1,0 +1,20 @@
+{
+  // The site plus the email unlock. Used for local testing until the unlock is approved to go live;
+  // wrangler.jsonc, which the live site uses, is unchanged. Steps to switch over are in README.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cs2",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cs2-resources", "database_id": "REPLACE_WITH_DATABASE_ID", "migrations_dir": "migrations" }
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": { "FROM_EMAIL": "resources@creativesuppliers.co" }
+}

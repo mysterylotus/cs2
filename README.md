@@ -35,3 +35,23 @@ The homepage tiles pick up these files if they exist in `public/landing/` (any t
 - `logo-loop.mp4` or `logo-loop.webm` — animated logo, plays muted on loop in the top-left tile
 - `nightjar.svg` or `nightjar.png` — transparent artwork, leaps out of the top-middle tile on scroll
 - `owl.svg` or `owl.png` — transparent artwork, leaps out of the bottom-left tile on scroll
+
+## Resource page and email unlock
+
+`/resources` lists free and locked resources. Titles and free content are in `src/data/resources.ts`. Locked content is in `worker/locked.ts` and is only sent to people who have opened an emailed link. Add LinkedIn and X addresses to `follow` in `src/data/resources.ts` to show the optional follow buttons.
+
+Run `npm test` for the checks. To try the whole flow on your computer, where emails are written to a file and not sent:
+
+1. `npm run build`
+2. `npx wrangler d1 migrations apply cs2-resources --local -c wrangler.unlock.jsonc`
+3. `npx wrangler dev -c wrangler.unlock.jsonc`
+
+The live site uses `wrangler.jsonc`, which does not include the unlock. To switch it on:
+
+1. Use the Workers Paid plan and set up creativesuppliers.co for Email Sending in Cloudflare.
+2. Run `npx wrangler d1 create cs2-resources` and put the id in `wrangler.unlock.jsonc`.
+3. Run the migration command above with `--remote` in place of `--local`.
+4. Add a bot check, such as Cloudflare Turnstile, to the form.
+5. Move the settings from `wrangler.unlock.jsonc` into `wrangler.jsonc`, then deploy.
+
+This repository is public, so anyone can read `worker/locked.ts` on GitHub. Make the repository private before adding resources that really need to stay locked.
